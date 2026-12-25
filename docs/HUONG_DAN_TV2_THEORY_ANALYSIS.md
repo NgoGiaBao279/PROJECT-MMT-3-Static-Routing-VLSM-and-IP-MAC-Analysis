@@ -1,6 +1,6 @@
-# 🧠 Hướng Dẫn Chi Tiết & Lưu Ý Cho TV2 — Ngô Gia Bảo (`25127279`)
+﻿# 🧠 Hướng Dẫn Chi Tiết & Lưu Ý Cho TV2 — Ngô Gia Bảo (`25127279`)
 
-- **Vai trò**: Design & Theory Lead *(Vai B)* | **Nhánh Git**: `theory-analysis` | **Đóng góp**: `34%`
+- **Vai trò**: Design & Theory Lead *(Vai B)* | **Nhánh Git**: `Design-&-Theory-Lead` | **Đóng góp**: `34%`
 - **Vùng file được phép sửa**: `docs/notes/part1_vlsm.md`, `docs/notes/cli_commands.md`, `docs/notes/part2_q1_q5.md`, `docs/notes/part3_q1_q7.md`.
 - **Ưu điểm**: Bạn có thể hoàn thành **90% công việc ngay từ đầu** mà không cần chờ TV1 làm xong `Lab.pkt`; đến khi TV1 đẩy `raw_tables.md` + ảnh gốc lên `main`, bạn chỉ cần gắn đúng IP DHCP / MAC / TTL thật vào câu trả lời Part 3 cho khớp 100%.
 
@@ -9,12 +9,12 @@
 ## 1. Quy Trình Git Trước Khi Làm & Khi Push
 
 ```bash
-git checkout theory-analysis
+git checkout Design-&-Theory-Lead
 git pull origin main
 # ... viết lời giải trong docs/notes/ ...
 git add .
 git commit -m "[THEORY] Hoan thien Part 1 VLSM va loi giai Part 2 Q1-Q5"
-git push origin theory-analysis
+git push origin Design-&-Theory-Lead
 # Sau do len GitHub tao Pull Request (PR) merge vao main
 ```
 

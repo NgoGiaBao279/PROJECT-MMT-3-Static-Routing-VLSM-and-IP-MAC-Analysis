@@ -1,6 +1,6 @@
-# 📄 Hướng Dẫn Chi Tiết & Lưu Ý Cho TV3 — Đàng Minh Hạo (`25127325`)
+﻿# 📄 Hướng Dẫn Chi Tiết & Lưu Ý Cho TV3 — Đàng Minh Hạo (`25127325`)
 
-- **Vai trò**: Report, Highlight & QA Lead *(Vai C)* | **Nhánh Git**: `report-qa` | **Đóng góp**: `33%`
+- **Vai trò**: Report, Highlight & QA Lead *(Vai C)* | **Nhánh Git**: `Report,-Highlight-&-QA-Lead` | **Đóng góp**: `33%`
 - **Vùng file được phép sửa**: `docs/screenshots_highlighted/`, `docs/report_src/`, `README.md`, `submission/25127279_25127325_25127527/Report.pdf`.
 - **Ưu điểm**: Bạn có thể dựng sẵn toàn bộ khung báo cáo + bảng biểu ngay từ đầu mà không cần chờ TV1/TV2; khi TV1 push ảnh gốc và TV2 push chữ thì chỉ việc highlight và ráp vào.
 
@@ -9,12 +9,12 @@
 ## 1. Quy Trình Git Trước Khi Làm & Khi Push
 
 ```bash
-git checkout report-qa
+git checkout Report,-Highlight-&-QA-Lead
 git pull origin main
 # ... dựng khung báo cáo, highlight ảnh, xuất Report.pdf ...
 git add .
 git commit -m "[REPORT] Mo ta ngan gon viec vua hoan thanh"
-git push origin report-qa
+git push origin Report,-Highlight-&-QA-Lead
 # Sau do len GitHub tao Pull Request (PR) merge vao main
 ```
 

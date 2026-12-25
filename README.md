@@ -1,4 +1,4 @@
-# 🌐 Project 3: Static Routing, VLSM and IP/MAC Analysis — Team3p
+﻿# 🌐 Project 3: Static Routing, VLSM and IP/MAC Analysis — Team3p
 
 Đồ án thực hành môn **Mạng Máy Tính** trên **Cisco Packet Tracer 8.2+**: xây dựng mạng công ty gồm **3 Router (`R1–R3`)** và **7 Subnet**, quy hoạch địa chỉ IP bằng **VLSM**, cấu hình **Static Routing** kết hợp dịch vụ **DHCP (qua Relay Agent), DNS, Web**, và phân tích **IP / MAC / TTL** qua từng chặng ở **Simulation Mode**.
 
@@ -8,9 +8,9 @@
 
 | MSSV | Họ và tên | Vai trò Project 3 | Nhánh Git | Đóng góp |
 | :--- | :--- | :--- | :--- | :-: |
-| `25127279` | **Ngô Gia Bảo** | Design & Theory Lead *(Vai B)* | `theory-analysis` | **34%** |
-| `25127325` | **Đàng Minh Hạo** | Report, Highlight & QA Lead *(Vai C)* | `report-qa` | **33%** |
-| `25127527` | **Lê Minh Trí** | Packet Tracer Lead *(Vai A)* | `packet-tracer` | **33%** |
+| `25127279` | **Ngô Gia Bảo** | Design & Theory Lead *(Vai B)* | `Design-&-Theory-Lead` | **34%** |
+| `25127325` | **Đàng Minh Hạo** | Report, Highlight & QA Lead *(Vai C)* | `Report,-Highlight-&-QA-Lead` | **33%** |
+| `25127527` | **Lê Minh Trí** | Packet Tracer Lead *(Vai A)* | `Packet-Tracer-Lead` | **33%** |
 | **Tổng** | | | | **100%** |
 
 > [!IMPORTANT]
@@ -63,19 +63,19 @@ PROJECT-MMT-3-Static-Routing-VLSM-and-IP-MAC-Analysis/
 ### 3.1. Mô hình 2 tầng nhánh
 - **`main`**: Nhánh ổn định cao nhất để đóng gói nộp bài. **Không commit trực tiếp lên `main`**, mọi thay đổi đi qua Pull Request (PR).
 - **3 nhánh cố định theo vai trò (3 vùng file tách biệt hoàn toàn)**:
-  1. `packet-tracer` *(Vai A — Lê Minh Trí)*: **Người duy nhất** chỉnh sửa `submission/.../Config/` (`Lab.pkt`, `R1.txt–R3.txt`), `docs/screenshots_raw/`, `docs/notes/raw_tables.md`.
-  2. `theory-analysis` *(Vai B — Ngô Gia Bảo)*: Chỉnh sửa `docs/notes/part1_vlsm.md`, `cli_commands.md`, `part2_q1_q5.md`, `part3_q1_q7.md`.
-  3. `report-qa` *(Vai C — Đàng Minh Hạo)*: Chỉnh sửa `docs/screenshots_highlighted/`, `docs/report_src/`, `README.md`, `submission/.../Report.pdf`.
+  1. `Packet-Tracer-Lead` *(Vai A — Lê Minh Trí)*: **Người duy nhất** chỉnh sửa `submission/.../Config/` (`Lab.pkt`, `R1.txt–R3.txt`), `docs/screenshots_raw/`, `docs/notes/raw_tables.md`.
+  2. `Design-&-Theory-Lead` *(Vai B — Ngô Gia Bảo)*: Chỉnh sửa `docs/notes/part1_vlsm.md`, `cli_commands.md`, `part2_q1_q5.md`, `part3_q1_q7.md`.
+  3. `Report,-Highlight-&-QA-Lead` *(Vai C — Đàng Minh Hạo)*: Chỉnh sửa `docs/screenshots_highlighted/`, `docs/report_src/`, `README.md`, `submission/.../Report.pdf`.
 
 > [!WARNING]
-> **Quy tắc Single-Writer cho `Lab.pkt`:** Vì `Lab.pkt` là file nhị phân (binary) và địa chỉ MAC thay đổi nếu dựng lại thiết bị, **chỉ duy nhất Vai A (`packet-tracer`) được phép chỉnh sửa và push `Lab.pkt`**. Vai B và Vai C chỉ mở `Lab.pkt` ở chế độ xem/kiểm tra sau khi Vai A merge bản Final lên `main`.
+> **Quy tắc Single-Writer cho `Lab.pkt`:** Vì `Lab.pkt` là file nhị phân (binary) và địa chỉ MAC thay đổi nếu dựng lại thiết bị, **chỉ duy nhất Vai A (`Packet-Tracer-Lead`) được phép chỉnh sửa và push `Lab.pkt`**. Vai B và Vai C chỉ mở `Lab.pkt` ở chế độ xem/kiểm tra sau khi Vai A merge bản Final lên `main`.
 
 ### 3.2. Chuẩn Commit Message
 Cú pháp: `[Tag] Mô tả ngắn gọn việc vừa làm`
 - `[INIT]` — Khởi tạo cấu trúc repo, README, TODO_LIST
-- `[PT]` — Dựng sơ đồ, cấu hình Packet Tracer, xuất `R1–R3.txt`, ảnh gốc (`packet-tracer`)
-- `[THEORY]` — Tính VLSM, soạn lệnh CLI, giải câu hỏi Part 2 & Part 3 (`theory-analysis`)
-- `[REPORT]` — Highlight ảnh, biên tập LaTeX/Word, xuất `Report.pdf` (`report-qa`)
+- `[PT]` — Dựng sơ đồ, cấu hình Packet Tracer, xuất `R1–R3.txt`, ảnh gốc (`Packet-Tracer-Lead`)
+- `[THEORY]` — Tính VLSM, soạn lệnh CLI, giải câu hỏi Part 2 & Part 3 (`Design-&-Theory-Lead`)
+- `[REPORT]` — Highlight ảnh, biên tập LaTeX/Word, xuất `Report.pdf` (`Report,-Highlight-&-QA-Lead`)
 - `[QA]` — Rà soát đối chiếu số liệu, sửa lỗi trước khi đóng gói nộp bài
 - `[DOCS]` — Cập nhật tài liệu hướng dẫn, checklist
 

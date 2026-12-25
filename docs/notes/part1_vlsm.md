@@ -1,6 +1,6 @@
-# Phần 1: Thiết Kế Địa Chỉ VLSM (`192.168.21.0/24`)
+﻿# Phần 1: Thiết Kế Địa Chỉ VLSM (`192.168.21.0/24`)
 
-> **Phụ trách**: Vai B — Ngô Gia Bảo (`25127279`) | Nhánh `theory-analysis`
+> **Phụ trách**: Vai B — Ngô Gia Bảo (`25127279`) | Nhánh `Design-&-Theory-Lead`
 
 ## 1. Xác định giá trị `XX`
 - Ngô Gia Bảo (`25127279`): chữ số cuối = `9`

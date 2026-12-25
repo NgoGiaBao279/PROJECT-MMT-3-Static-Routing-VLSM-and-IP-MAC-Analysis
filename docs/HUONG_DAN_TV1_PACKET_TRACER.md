@@ -1,6 +1,6 @@
-# 🛠️ Hướng Dẫn Chi Tiết & Lưu Ý Cho TV1 — Lê Minh Trí (`25127527`)
+﻿# 🛠️ Hướng Dẫn Chi Tiết & Lưu Ý Cho TV1 — Lê Minh Trí (`25127527`)
 
-- **Vai trò**: Packet Tracer Lead *(Vai A)* | **Nhánh Git**: `packet-tracer` | **Đóng góp**: `33%`
+- **Vai trò**: Packet Tracer Lead *(Vai A)* | **Nhánh Git**: `Packet-Tracer-Lead` | **Đóng góp**: `33%`
 - **Vùng file được phép sửa**: `submission/25127279_25127325_25127527/Config/`, `docs/screenshots_raw/`, `docs/notes/raw_tables.md`.
 - **Nguyên tắc vàng**: Bạn là **người duy nhất** chỉnh sửa `Lab.pkt` từ đầu đến cuối để tránh xung đột binary trên GitHub và đảm bảo 100% IP/MAC/TTL trong báo cáo khớp `Lab.pkt`.
 
@@ -9,12 +9,12 @@
 ## 1. Quy Trình Git Trước Khi Làm & Khi Push
 
 ```bash
-git checkout packet-tracer
+git checkout Packet-Tracer-Lead
 git pull origin main
 # ... làm bài, lưu Lab.pkt, R1-R3.txt, ảnh vào docs/screenshots_raw/ và raw_tables.md ...
 git add .
 git commit -m "[PT] Mo ta ngan gon viec vua hoan thanh"
-git push origin packet-tracer
+git push origin Packet-Tracer-Lead
 # Sau do len GitHub tao Pull Request (PR) merge vao main
 ```
 

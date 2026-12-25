@@ -1,6 +1,6 @@
-# 📊 Số Liệu Thật Thu Thập Từ Packet Tracer (`Lab.pkt`)
+﻿# 📊 Số Liệu Thật Thu Thập Từ Packet Tracer (`Lab.pkt`)
 
-> **Phụ trách**: Vai A — Lê Minh Trí (`25127527`) | Nhánh `packet-tracer`  
+> **Phụ trách**: Vai A — Lê Minh Trí (`25127527`) | Nhánh `Packet-Tracer-Lead`  
 > **Quy tắc**: Ghi **giá trị thật 100%** từ Packet Tracer (không ghi tên thiết bị trong bảng Hop).
 
 ---
