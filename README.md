@@ -1,4 +1,4 @@
-﻿# 🌐 Project 3: Static Routing, VLSM and IP/MAC Analysis — Team3p
+# 🌐 Project 3: Static Routing, VLSM and IP/MAC Analysis — Team3p
 
 Đồ án thực hành môn **Mạng Máy Tính** trên **Cisco Packet Tracer 8.2+**: xây dựng mạng công ty gồm **3 Router (`R1–R3`)** và **7 Subnet**, quy hoạch địa chỉ IP bằng **VLSM**, cấu hình **Static Routing** kết hợp dịch vụ **DHCP (qua Relay Agent), DNS, Web**, và phân tích **IP / MAC / TTL** qua từng chặng ở **Simulation Mode**.
 
@@ -31,6 +31,9 @@ PROJECT-MMT-3-Static-Routing-VLSM-and-IP-MAC-Analysis/
 ├── .gitignore                                 # Bỏ qua file tạm OS/LaTeX/zip
 ├── docs/
 │   ├── TODO_LIST.md                           # Bảng phân công chi tiết & checklist theo barem đề bài
+│   ├── HUONG_DAN_TV1_PACKET_TRACER.md         # [TV1 - Trí] Hướng dẫn làm từng bước Packet Tracer & quy ước đặt tên ảnh
+│   ├── HUONG_DAN_TV2_THEORY_ANALYSIS.md       # [TV2 - Bảo] Hướng dẫn làm VLSM, 12 câu hỏi Part 2–3 & đối chiếu số liệu
+│   ├── HUONG_DAN_TV3_REPORT_QA.md             # [TV3 - Hạo] Hướng dẫn dựng Report.pdf, Highlight ảnh & QA đóng gói
 │   ├── notes/
 │   │   ├── cli_commands.md                    # [Vai B] Bộ lệnh CLI chuẩn R1–R3, SW1–SW5, DHCP, DNS, HTML
 │   │   ├── part1_vlsm.md                      # [Vai B] Tính XX, công thức bit host h & bảng VLSM 4 octet
