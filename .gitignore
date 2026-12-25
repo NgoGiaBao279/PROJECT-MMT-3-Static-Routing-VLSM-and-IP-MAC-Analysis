@@ -1,0 +1,25 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.swp
+*.swo
+*.bak
+
+# LaTeX build artifacts (giữ lại .tex và Report.pdf trong submission/)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+docs/report_src/*.pdf
+
+# File nén nộp bài (chỉ nén ở bước cuối, không commit file zip lớn lên repo)
+*.zip
