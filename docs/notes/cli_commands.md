@@ -1,6 +1,6 @@
-# ⌨️ Bộ Lệnh CLI & Cấu Hình Chuẩn — Nhóm 21 (`192.168.21.0/24`)
+﻿# ⌨️ Bộ Lệnh CLI & Cấu Hình Chuẩn — Nhóm 21 (`192.168.21.0/24`)
 
-> **Tác giả**: Vai B (`theory-analysis`) | **Người thực thi**: Vai A (`packet-tracer`)  
+> **Tác giả**: Vai B (`Design-&-Theory-Lead`) | **Người thực thi**: Vai A (`Packet-Tracer-Lead`)  
 > **Lưu ý**: Không dùng `0.0.0.0/0` (default route), không dùng RIP/OSPF, không dùng VLAN.
 
 ---

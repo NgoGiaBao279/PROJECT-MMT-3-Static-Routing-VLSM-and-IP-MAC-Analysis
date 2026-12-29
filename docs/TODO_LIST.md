@@ -1,4 +1,4 @@
-# 📋 BẢNG PHÂN CÔNG & CHECKLIST TRIỂN KHAI — PROJECT 3 (TEAM 3P)
+﻿# 📋 BẢNG PHÂN CÔNG & CHECKLIST TRIỂN KHAI — PROJECT 3 (TEAM 3P)
 
 - **Block IP nhóm**: `192.168.21.0/24` (`XX = 9 + 5 + 7 = 21`) | **Domain**: `www.nhom21.lab`
 - **File nộp bài**: `25127279_25127325_25127527.zip`
@@ -22,7 +22,7 @@
 
 ---
 
-## 2. Vai A — Lê Minh Trí (`25127527`) | Nhánh `packet-tracer` (33%)
+## 2. Vai A — Lê Minh Trí (`25127527`) | Nhánh `Packet-Tracer-Lead` (33%)
 
 > **Vùng sở hữu độc quyền**: `submission/25127279_25127325_25127527/Config/`, `docs/screenshots_raw/`, `docs/notes/raw_tables.md`.
 
@@ -81,11 +81,11 @@
   - **Q3**: Chạy `ping` ở **Realtime mode** (`PC-S1 → PC-M1`), chụp dòng Reply có `TTL=...`.
   - **Q4**: Chạy `tracert` từ `PC-S1` đến `PC-M1`, chụp kết quả.
   - **Q5**: Ngay sau Scenario C, chạy & chụp `show mac address-table` trên **`SW1`** và `show arp` trên **`R2`**.
-- [ ] Push PR nhánh `packet-tracer` lên `main`.
+- [ ] Push PR nhánh `Packet-Tracer-Lead` lên `main`.
 
 ---
 
-## 3. Vai B — Ngô Gia Bảo (`25127279`) | Nhánh `theory-analysis` (34%)
+## 3. Vai B — Ngô Gia Bảo (`25127279`) | Nhánh `Design-&-Theory-Lead` (34%)
 
 > **Vùng sở hữu độc quyền**: `docs/notes/cli_commands.md`, `part1_vlsm.md`, `part2_q1_q5.md`, `part3_q1_q7.md`.
 
@@ -110,11 +110,11 @@
   - **Q5**: Phân tích các entry trong `show mac address-table` (SW1) và `show arp` (R2); giải thích vì sao R2 không có MAC của `PC-S1`.
   - **Q6**: So sánh `Dst MAC` (khung từ PC-S1) vs `Src MAC` (khung tới PC-IT1) ở Scenario B → đặc điểm MAC cổng Router.
   - **Q7 (0.5đ — Kết luận)**: Quy luật thay đổi/giữ nguyên của `Src IP`, `Dst IP`, `Src MAC`, `Dst MAC`, `TTL` qua Switch và Router — **mỗi khẳng định bắt buộc trích dẫn đúng ô cụ thể trong bảng 3.3 & 3.4**.
-- [ ] Push PR nhánh `theory-analysis` lên `main`.
+- [ ] Push PR nhánh `Design-&-Theory-Lead` lên `main`.
 
 ---
 
-## 4. Vai C — Đàng Minh Hạo (`25127325`) | Nhánh `report-qa` (33%)
+## 4. Vai C — Đàng Minh Hạo (`25127325`) | Nhánh `Report,-Highlight-&-QA-Lead` (33%)
 
 > **Vùng sở hữu độc quyền**: `docs/screenshots_highlighted/`, `docs/report_src/`, `README.md`, `submission/25127279_25127325_25127527/Report.pdf`.
 
@@ -132,4 +132,4 @@
   - [ ] Đối chiếu chéo IP, MAC, TTL, lệnh cấu hình giữa `Report.pdf` với `Lab.pkt`, `R1.txt`, `R2.txt`, `R3.txt`.
 - [ ] **Đóng gói nộp bài**:
   - Nén thư mục `submission/25127279_25127325_25127527/` thành `25127279_25127325_25127527.zip`, giải nén thử sang chỗ khác để kiểm tra đúng cấu trúc đề yêu cầu.
-- [ ] Push PR nhánh `report-qa` lên `main`.
+- [ ] Push PR nhánh `Report,-Highlight-&-QA-Lead` lên `main`.
