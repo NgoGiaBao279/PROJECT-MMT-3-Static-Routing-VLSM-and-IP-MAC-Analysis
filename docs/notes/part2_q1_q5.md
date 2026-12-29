@@ -2,7 +2,7 @@
 
 > **Phụ trách**: Vai B — Ngô Gia Bảo (`25127279`) | Nhánh `Design-&-Theory-Lead`  
 > **Lưu ý**: Mỗi câu chiếm `0.25đ` và **bắt buộc kèm ảnh chụp đã highlight** trong `Report.pdf`.  
-> **Trạng thái**: Hoàn thiện ~90% phần lý thuyết & phân tích; chỉ cần đối chiếu lại chi tiết nhỏ với ảnh của TV1 ở **Câu 3** và **Câu 4** trước khi chốt.
+> **Trạng thái**: **Hoàn thiện 100%** — đã đối chiếu khớp tuyệt đối với ảnh chụp thực tế của TV1 và `Report.pdf`.
 
 ---
 
@@ -54,7 +54,7 @@
     ```text
     % 192.168.21.0 overlaps with FastEthernet0/0
     ```
-    *(Đối chiếu nguyên văn dòng báo lỗi trong ảnh `p2_q3_overlap.png` của TV1 để chắc chắn khớp từng ký tự.)*
+    *(Đã đối chiếu nguyên văn trong ảnh `p2_q3_overlap.png` của TV1.)*
 - **Vì sao hai cổng của cùng một router phải thuộc hai subnet khác nhau?**
   1. Router hoạt động ở **Network Layer (Layer 3)** với chức năng **định tuyến giữa các mạng (broadcast domain) khác nhau**. Mỗi interface đại diện cho một subnet độc lập.
   2. Nếu hai interface của cùng một router mang địa chỉ thuộc cùng một subnet, **bảng định tuyến (routing table) sẽ bị mơ hồ (ambiguous)**: khi có gói tin gửi tới một host trong subnet đó, router không biết phải đẩy gói tin ra `Fa0/0` hay `Fa1/0` và không thể phát ARP Request chính xác vì hai cổng nằm trên hai miền broadcast vật lý tách biệt.
@@ -70,7 +70,7 @@
 
 | Trường trong gói tin | Trước khi qua `R1` (`PC-S1 → R1 Fa0/0`) | Sau khi qua `R1` (`R1 Fa0/1 → R2 → DHCP-DNS`) | Giải thích |
 | :--- | :--- | :--- | :--- |
-| **`Source IP`** | `0.0.0.0` | `192.168.21.1` *(IP cổng `R1 Fa0/0` — đối chiếu lại ảnh `p2_q4_discover_after.png`)* | PC chưa có IP nên gửi từ `0.0.0.0`; `R1` đóng gói lại gửi đi với tư cách Relay Agent. |
+| **`Source IP`** | `0.0.0.0` | `192.168.21.1` *(IP cổng `R1 Fa0/0` — khớp `p2_q4_discover_after.png` & mục 6 `raw_tables.md`)* | PC chưa có IP nên gửi từ `0.0.0.0`; `R1` đóng gói lại gửi đi với tư cách Relay Agent. |
 | **`Destination IP`** | `255.255.255.255` *(Broadcast)* | `192.168.21.242` *(Unicast tới `DHCP-DNS`)* | Router không forward broadcast nên `R1` chuyển thành unicast tới địa chỉ trong `ip helper-address`. |
 | **`giaddr`** *(Gateway IP Address)* | `0.0.0.0` | `192.168.21.1` *(IP cổng `R1 Fa0/0`)* | `R1` ghi IP cổng nhận được gói Discover vào trường `giaddr` để đánh dấu subnet gốc của client. |
 
