@@ -1,0 +1,767 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{left=1.65cm, right=1.65cm, top=1.85cm, bottom=1.8cm, headheight=14pt, headsep=10pt, footskip=22pt}
+\usepackage{graphicx}
+\graphicspath{{docs/screenshots_highlighted/}{../screenshots_highlighted/}{screenshots_highlighted/}{docs/logo/}{../logo/}{logo/}{./}}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+% ---------- Bảng màu đồng bộ phong cách báo cáo HCMUS ----------
+\definecolor{secblue}{RGB}{30,77,123}      % Xanh dương đậm cho badge mục & viền
+\definecolor{subblue}{RGB}{43,108,176}     % Xanh dương vừa cho tiêu đề mục con
+\definecolor{headtint}{RGB}{239,246,255}   % Nền xanh nhạt tiêu đề bảng
+\definecolor{rowalt}{RGB}{248,250,252}     % Nền xám rất nhạt xen kẽ dòng
+\definecolor{codebg}{RGB}{248,250,252}     % Nền khung code CLI
+\definecolor{bordergray}{RGB}{203,213,225} % Viền mảnh cho khung ảnh & code
+\definecolor{muted}{RGB}{100,116,139}      % Chữ xám header/footer/caption
+
+% ---------- Định dạng tiêu đề Section (hộp số xanh) & Subsection (thanh dọc xanh) ----------
+\titleformat{\section}
+  {\Large\bfseries\color{secblue}}
+  {\colorbox{secblue}{\makebox[1.25em][c]{\color{white}\thesection}}}
+  {0.55em}
+  {}
+  [\vspace{-0.25em}\textcolor{bordergray}{\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{10pt}{6pt}
+
+\titleformat{\subsection}
+  {\large\bfseries\color{subblue}}
+  {\textcolor{secblue}{\rule[-2pt]{2.6pt}{12pt}}\hspace{0.45em}\thesubsection}
+  {0.5em}
+  {}
+\titlespacing*{\subsection}{0pt}{8pt}{4pt}
+
+% ---------- Căn chỉnh chung, bảng, list, caption ----------
+\setlist[itemize]{itemsep=2pt, topsep=3pt, parsep=0pt, leftmargin=1.4em}
+\setlist[enumerate]{itemsep=2pt, topsep=3pt, parsep=0pt, leftmargin=1.5em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\numberwithin{table}{section}
+\numberwithin{figure}{section}
+\captionsetup{
+  font={small},
+  labelfont={bf,color=secblue},
+  textfont={it,color=muted},
+  skip=3pt
+}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{2pt}
+
+% ---------- Khung ảnh viền mảnh sắc nét ----------
+\newcommand{\framedimg}[2][width=\linewidth]{%
+  \begingroup
+  \setlength{\fboxsep}{1.2pt}%
+  \setlength{\fboxrule}{0.45pt}%
+  \textcolor{bordergray}{\fbox{\includegraphics[#1]{#2}}}%
+  \endgroup
+}
+
+% ---------- Cấu hình code listing ----------
+\lstset{
+  basicstyle=\ttfamily\fontsize{7.4}{8.8}\selectfont,
+  backgroundcolor=\color{codebg},
+  rulecolor=\color{bordergray},
+  frame=single,
+  framesep=4pt,
+  breaklines=true,
+  columns=fullflexible,
+  aboveskip=3pt,
+  belowskip=3pt,
+  showstringspaces=false
+}
+
+% ---------- Header & Footer giống mẫu báo cáo cũ ----------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\color{muted} Đồ án Mạng Máy Tính}
+\rhead{\footnotesize\color{muted} Project 3: Static Routing, VLSM \& IP/MAC Analysis}
+\lfoot{\footnotesize\color{muted} Team3p-MangMayTinh \,|\, 25127279 -- 25127325 -- 25127527}
+\rfoot{\footnotesize\color{muted} Trang \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{bordergray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{bordergray}\leaders\hrule height \footrulewidth\hfill}}
+
+% Đổi tiêu đề Mục lục cho đồng bộ
+\addto\captionsvietnamese{\renewcommand{\contentsname}{}}
+
+\begin{document}
+
+% ======================================================================
+% TRANG 1: TRANG BÌA CHUẨN HCMUS (KHỚP 100% TRONG KHUNG VIỀN ĐÔI)
+% ======================================================================
+\newgeometry{left=2.0cm, right=2.0cm, top=1.8cm, bottom=1.8cm}
+\begin{titlepage}
+  \begin{tikzpicture}[remember picture, overlay]
+    \draw[line width=1.3pt]
+      ([xshift=1.2cm, yshift=-1.2cm]current page.north west)
+      rectangle
+      ([xshift=-1.2cm, yshift=1.2cm]current page.south east);
+    \draw[line width=0.55pt]
+      ([xshift=1.35cm, yshift=-1.35cm]current page.north west)
+      rectangle
+      ([xshift=-1.35cm, yshift=1.35cm]current page.south east);
+  \end{tikzpicture}
+
+  \centering
+  \vspace*{0.25cm}
+  {\fontsize{12.5}{16}\selectfont\bfseries ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH \par}
+  \vspace{0.08cm}
+  {\fontsize{12.5}{16}\selectfont\bfseries TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN \par}
+  \vspace{0.08cm}
+  {\fontsize{11.5}{15}\selectfont\bfseries KHOA CÔNG NGHỆ THÔNG TIN \par}
+
+  \vspace{0.9cm}
+  \includegraphics[width=4.3cm, trim=95bp 173bp 95bp 118bp, clip]{hcmus-logo.png}
+
+  \vspace{0.95cm}
+  {\fontsize{26}{32}\selectfont\bfseries BÁO CÁO ĐỒ ÁN \par}
+  \vspace{0.25cm}
+  {\fontsize{15}{19}\selectfont Mạng Máy Tính \par}
+  \vspace{0.28cm}
+  {\fontsize{10.5}{14}\selectfont\bfseries PROJECT 3: STATIC ROUTING, VLSM AND IP/MAC ANALYSIS \par}
+  \vspace{0.15cm}
+  {\normalsize ---o0o--- \par}
+
+  \vspace{0.9cm}
+  {\fontsize{11.5}{15}\selectfont\bfseries Giảng viên hướng dẫn: \par}
+  \vspace{0.2cm}
+  {\fontsize{11.5}{17}\selectfont ThS. Lê Ngọc Sơn \par}
+  {\fontsize{11.5}{17}\selectfont ThS. Nguyễn Thanh Quân \par}
+
+  \vspace{0.95cm}
+  {\fontsize{11.5}{15}\selectfont\bfseries Sinh viên thực hiện: \par}
+  \vspace{0.25cm}
+  {\fontsize{11.5}{18}\selectfont
+  \begin{tabular}{@{}l@{\quad--\quad}l@{\quad}r@{}}
+    1. Ngô Gia Bảo & 25127279 & (34\%) \\
+    2. Đàng Minh Hạo & 25127325 & (33\%) \\
+    3. Lê Minh Trí & 25127527 & (33\%) \\
+  \end{tabular} \par}
+  \vspace{0.15cm}
+  {\small\textit{\color{muted}Tổng đóng góp: 100\%} \par}
+
+  \vfill
+  {\fontsize{11.5}{15}\selectfont\bfseries THÀNH PHỐ HỒ CHÍ MINH, 12/2026 \par}
+\end{titlepage}
+\restoregeometry
+\setcounter{page}{2}
+
+% ======================================================================
+% TRANG 2: MỤC LỤC + TỔNG QUAN & ĐỐI CHIẾU BAREM
+% ======================================================================
+{\Large\bfseries\color{secblue} Mục lục \par}
+\vspace{2pt}\textcolor{bordergray}{\hrule height 0.6pt}\vspace{-18pt}
+\tableofcontents
+
+\vspace{12pt}
+\section{Tổng quan đề tài \& Đối chiếu mức độ đáp ứng yêu cầu}
+
+\subsection{Mục tiêu \& Thông số cố định của nhóm}
+Đồ án xây dựng mạng doanh nghiệp mô phỏng trên \textbf{Cisco Packet Tracer 8.2+} gồm \textbf{3 Router (\texttt{R1--R3})}, \textbf{5 Switch (\texttt{SW1--SW5})}, \textbf{6 PC} và \textbf{2 Server} chia thành \textbf{7 subnet} quy hoạch từ block riêng \texttt{192.168.21.0/24} ($XX = 9 + 5 + 7 = 21$). Hệ thống sử dụng hoàn toàn \textbf{Static Routing} (không dùng \texttt{VLAN}, \texttt{RIP/OSPF/EIGRP}, hay \texttt{default route 0.0.0.0/0}), tích hợp \textbf{DHCP Relay Agent}, \textbf{DNS} (\texttt{www.nhom21.lab}), \textbf{HTTP Web}, và phân tích \textbf{IP / MAC / TTL} từng chặng ở \textbf{Simulation Mode}.
+
+\subsection{Bảng phân công, Tỷ lệ đóng góp \& Đối chiếu yêu cầu}
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|p{4.3cm}|X|c|}
+    \hline
+    \rowcolor{headtint}
+    \textbf{Hạng mục đề bài} & \textbf{Minh chứng thực tế trong báo cáo \& \texttt{Lab.pkt}} & \textbf{Trạng thái} \\
+    \hline
+    Part 1, Req 1: Bảng VLSM & Công thức $2^h - 2 \ge \text{hosts}$, bảng 7 subnet đủ 4 octet (Bảng~\ref{tab:vlsm}) & Đạt 100\% \\
+    \rowcolor{rowalt}
+    Part 1, Req 2: Sơ đồ Logical & 3 router \texttt{2811} gắn \texttt{NM-1FE-TX}, nhãn 7 subnet \& IP DHCP (Hình~\ref{fig:topo}) & Đạt 100\% \\
+    Part 2, Req 1: IP, Mask, GW & CLI chuẩn, \texttt{show ip interface brief} \texttt{up/up} đủ \texttt{Fa1/0} (Hình~\ref{fig:brief}) & Đạt 100\% \\
+    \rowcolor{rowalt}
+    Part 2, Req 2: Static Routing & 4 static route/router, đủ 7 subnet không \texttt{0.0.0.0/0}, Ping 15/15 \texttt{OK} (Bảng~\ref{tab:ping}) & Đạt 100\% \\
+    Part 2, Req 3: DHCP/DNS/Web & Relay trên 4 cổng, 4 LAN kiểm chứng \texttt{ipconfig /all}, \texttt{nslookup}, Web & Đạt 100\% \\
+    \rowcolor{rowalt}
+    Part 2: 5 câu hỏi (Q1--Q5) & Lời giải kèm ảnh thực nghiệm đã khoanh đỏ (Mục~\ref{sec:p2q}) & Đạt 100\% \\
+    Part 3: Bảng hop (A, B, C) & 15 MAC thật + bảng 2 chặng (B) \& 4 hop (C) từ PDU Details & Đạt 100\% \\
+    \rowcolor{rowalt}
+    Part 3: 7 câu hỏi (Q1--Q7) & Phép AND, TTL, \texttt{tracert}, MAC/ARP, kết luận trích dẫn ô bảng (Mục~\ref{sec:p3q}) & Đạt 100\% \\
+    \hline
+  \end{tabularx}
+  \caption{Đối chiếu mức độ đáp ứng yêu cầu đề bài Project 3.}
+  \label{tab:overview}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \renewcommand{\arraystretch}{1.18}
+  \begin{tabularx}{\textwidth}{|c|l|l|X|c|}
+    \hline
+    \rowcolor{headtint}
+    \textbf{Student ID} & \textbf{Full name} & \textbf{Vai trò} & \textbf{Phạm vi phụ trách} & \textbf{Contribution (\%)} \\
+    \hline
+    25127279 & Ngô Gia Bảo & Vai B (Design \& Theory) & VLSM, bộ lệnh CLI, lý thuyết 12 câu hỏi Part 2--3 & 34\% \\
+    \rowcolor{rowalt}
+    25127325 & Đàng Minh Hạo & Vai C (Report, Highlight \& QA) & Highlight 38/38 ảnh, biên tập \texttt{Report.pdf}, QA & 33\% \\
+    25127527 & Lê Minh Trí & Vai A (Packet Tracer) & Dựng \texttt{Lab.pkt}, xuất \texttt{R1--R3.txt}, đo số liệu & 33\% \\
+    \hline
+    \multicolumn{4}{|r|}{\textbf{Tổng}} & \textbf{100\%} \\
+    \hline
+  \end{tabularx}
+  \caption{Phân công vai trò và tỷ lệ đóng góp (khớp 100\% với trang \texttt{index.html} trên máy chủ WEB \texttt{http://www.nhom21.lab}).}
+  \label{tab:roles}
+\end{table}
+
+% ======================================================================
+% TRANG 3: PHẦN 1 — THIẾT KẾ ĐỊA CHỈ VLSM & SƠ ĐỒ MẠNG LOGICAL
+% ======================================================================
+\newpage
+\section{Phần 1: Thiết kế địa chỉ VLSM \& Sơ đồ mạng Logical}
+
+\subsection{Yêu cầu 1: Tính số bit host ($h$) và Bảng quy hoạch VLSM}
+Từ chữ số cuối MSSV của 3 thành viên: \textbf{9} (2512727\textbf{9}), \textbf{5} (2512732\textbf{5}), \textbf{7} (2512752\textbf{7}) $\Rightarrow XX = 9 + 5 + 7 = 21$, block mạng của nhóm là \textbf{\texttt{192.168.21.0/24}}. Sắp xếp 7 subnet theo số lượng host giảm dần và chọn $h$ nhỏ nhất thỏa $2^h - 2 \ge \text{Hosts needed}$, với $\text{Prefix} = /(32 - h)$ và kích thước khối $= 2^h$:
+\begin{enumerate}
+  \item \textbf{Sales (100 hosts)}: $2^7 - 2 = 126 \ge 100 \Rightarrow h = 7$, \texttt{/25} (\texttt{255.255.255.128}), kích thước \textbf{128}.
+  \item \textbf{Marketing (50 hosts)}: $2^6 - 2 = 62 \ge 50 \Rightarrow h = 6$, \texttt{/26} (\texttt{255.255.255.192}), kích thước \textbf{64}.
+  \item \textbf{IT (25 hosts)}: $2^5 - 2 = 30 \ge 25 \Rightarrow h = 5$, \texttt{/27} (\texttt{255.255.255.224}), kích thước \textbf{32}.
+  \item \textbf{HR (12 hosts)}: $2^4 - 2 = 14 \ge 12 \Rightarrow h = 4$, \texttt{/28} (\texttt{255.255.255.240}), kích thước \textbf{16}.
+  \item \textbf{Server (5 hosts)}: $2^3 - 2 = 6 \ge 5 \Rightarrow h = 3$, \texttt{/29} (\texttt{255.255.255.248}), kích thước \textbf{8}.
+  \item \textbf{Link R1--R2 (2 hosts)}: $2^2 - 2 = 2 \ge 2 \Rightarrow h = 2$, \texttt{/30} (\texttt{255.255.255.252}), kích thước \textbf{4}.
+  \item \textbf{Link R2--R3 (2 hosts)}: $2^2 - 2 = 2 \ge 2 \Rightarrow h = 2$, \texttt{/30} (\texttt{255.255.255.252}), kích thước \textbf{4}.
+\end{enumerate}
+Tổng số địa chỉ cấp phát: $128 + 64 + 32 + 16 + 8 + 4 + 4 = \mathbf{256}$ (vừa khít toàn bộ dải \texttt{192.168.21.0 -- 192.168.21.255}, không chồng lấn).
+
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \renewcommand{\arraystretch}{1.22}
+  \begin{tabularx}{\textwidth}{|l|c|l|l|X|l|l|}
+    \hline
+    \rowcolor{headtint}
+    \textbf{Subnet} & \textbf{Hosts} & \textbf{Prefix / Mask} & \textbf{Network} & \textbf{Host range (đủ 4 octet)} & \textbf{Broadcast} & \textbf{Gateway} \\
+    \hline
+    Sales & 100 & /25 (255.255.255.128) & 192.168.21.0 & 192.168.21.1 -- 192.168.21.126 & 192.168.21.127 & 192.168.21.1 \\
+    \rowcolor{rowalt}
+    Marketing & 50 & /26 (255.255.255.192) & 192.168.21.128 & 192.168.21.129 -- 192.168.21.190 & 192.168.21.191 & 192.168.21.129 \\
+    IT & 25 & /27 (255.255.255.224) & 192.168.21.192 & 192.168.21.193 -- 192.168.21.222 & 192.168.21.223 & 192.168.21.193 \\
+    \rowcolor{rowalt}
+    HR & 12 & /28 (255.255.255.240) & 192.168.21.224 & 192.168.21.225 -- 192.168.21.238 & 192.168.21.239 & 192.168.21.225 \\
+    Server & 5 & /29 (255.255.255.248) & 192.168.21.240 & 192.168.21.241 -- 192.168.21.246 & 192.168.21.247 & 192.168.21.241 \\
+    \rowcolor{rowalt}
+    Link R1--R2 & 2 & /30 (255.255.255.252) & 192.168.21.248 & 192.168.21.249 -- 192.168.21.250 & 192.168.21.251 & --- \\
+    Link R2--R3 & 2 & /30 (255.255.255.252) & 192.168.21.252 & 192.168.21.253 -- 192.168.21.254 & 192.168.21.255 & --- \\
+    \hline
+  \end{tabularx}
+  \caption{Bảng quy hoạch địa chỉ IP VLSM đầy đủ 4 octet cho block \texttt{192.168.21.0/24}.}
+  \label{tab:vlsm}
+\end{table}
+
+\subsection{Yêu cầu 2: Sơ đồ mạng Logical \& Giải thích gắn module \texttt{NM-1FE-TX}}
+Mỗi router Cisco \texttt{2811} mặc định chỉ có 2 cổng FastEthernet (\texttt{Fa0/0}, \texttt{Fa0/1}), trong khi sơ đồ yêu cầu mỗi router nối 3 subnet riêng biệt. Vì vậy, nhóm tắt nguồn từng router trong tab \textit{Physical}, gắn thêm 1 module \textbf{\texttt{NM-1FE-TX}} vào khe mở rộng để bổ sung cổng \textbf{\texttt{FastEthernet1/0}}, sau đó bật lại nguồn (tuyệt đối không dùng \texttt{GigabitEthernet} hoặc \texttt{Serial}). Hai kết nối Router--Router dùng cáp \textbf{Crossover}; các kết nối Router--Switch và Switch--PC/Server dùng cáp \textbf{Straight-through}.
+
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \renewcommand{\arraystretch}{1.16}
+  \begin{tabularx}{\textwidth}{|l|X|l|}
+    \hline
+    \rowcolor{headtint}
+    \textbf{Loại cáp} & \textbf{Các liên kết đấu nối trong \texttt{Lab.pkt}} & \textbf{Subnet} \\
+    \hline
+    Crossover & \texttt{R1 Fa0/1 (.249) $\leftrightarrow$ R2 Fa0/0 (.250)}; \quad \texttt{R2 Fa0/1 (.253) $\leftrightarrow$ R3 Fa0/1 (.254)} & Link R1--R2, R2--R3 \\
+    \rowcolor{rowalt}
+    Straight-through & \texttt{R1 Fa0/0 $\leftrightarrow$ SW1 Fa0/24}; \texttt{R1 Fa1/0 $\leftrightarrow$ SW2 Fa0/24}; \texttt{R2 Fa1/0 $\leftrightarrow$ SW5 Fa0/24}; \texttt{R3 Fa0/0 $\leftrightarrow$ SW3 Fa0/24}; \texttt{R3 Fa1/0 $\leftrightarrow$ SW4 Fa0/24} & 5 LAN nội bộ \\
+    Straight-through & \texttt{SW1: PC-S1, PC-S2}; \texttt{SW2: PC-IT1}; \texttt{SW3: PC-M1, PC-M2}; \texttt{SW4: PC-HR1}; \texttt{SW5: DHCP-DNS, WEB} & Access ports (\texttt{Fa0/1--2}) \\
+    \hline
+  \end{tabularx}
+  \caption{Bảng sơ đồ đấu nối cáp giữa các thiết bị trong \texttt{Lab.pkt}.}
+  \label{tab:cabling}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \framedimg[width=0.98\textwidth]{p1_topology_full.png}
+  \caption{Sơ đồ mạng Logical hoàn chỉnh sau khi cập nhật nhãn IP DHCP thực tế của 6 PC.}
+  \label{fig:topo}
+\end{figure}
+
+% ======================================================================
+% PHẦN 2: CẤU HÌNH IP, STATIC ROUTING & DỊCH VỤ MẠNG
+% ======================================================================
+\newpage
+\section{Phần 2: Cấu hình IP, Static Routing \& Dịch vụ mạng}
+
+\subsection{Bộ lệnh CLI cấu hình Router, Switch \& Dịch vụ}
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+\begin{lstlisting}
+! === R1 (Config/R1.txt) ===
+hostname R1
+interface FastEthernet0/0
+ ip address 192.168.21.1 255.255.255.128
+ ip helper-address 192.168.21.242
+ no shutdown
+interface FastEthernet0/1
+ ip address 192.168.21.249 255.255.255.252
+ no shutdown
+interface FastEthernet1/0
+ ip address 192.168.21.193 255.255.255.224
+ ip helper-address 192.168.21.242
+ no shutdown
+ip route 192.168.21.128 255.255.255.192 192.168.21.250
+ip route 192.168.21.224 255.255.255.240 192.168.21.250
+ip route 192.168.21.240 255.255.255.248 192.168.21.250
+ip route 192.168.21.252 255.255.255.252 192.168.21.250
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\begin{lstlisting}
+! === R2 (Config/R2.txt) ===
+hostname R2
+interface FastEthernet0/0
+ ip address 192.168.21.250 255.255.255.252
+ no shutdown
+interface FastEthernet0/1
+ ip address 192.168.21.253 255.255.255.252
+ no shutdown
+interface FastEthernet1/0
+ ip address 192.168.21.241 255.255.255.248
+ no shutdown
+ip route 192.168.21.0 255.255.255.128 192.168.21.249
+ip route 192.168.21.192 255.255.255.224 192.168.21.249
+ip route 192.168.21.128 255.255.255.192 192.168.21.254
+ip route 192.168.21.224 255.255.255.240 192.168.21.254
+\end{lstlisting}
+\end{minipage}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+\begin{lstlisting}
+! === R3 (Config/R3.txt) — Interfaces ===
+hostname R3
+interface FastEthernet0/0
+ ip address 192.168.21.129 255.255.255.192
+ ip helper-address 192.168.21.242
+ no shutdown
+interface FastEthernet0/1
+ ip address 192.168.21.254 255.255.255.252
+ no shutdown
+interface FastEthernet1/0
+ ip address 192.168.21.225 255.255.255.240
+ ip helper-address 192.168.21.242
+ no shutdown
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\begin{lstlisting}
+! === R3 (Config/R3.txt) — Static Routes ===
+ip route 192.168.21.0 255.255.255.128 192.168.21.253
+ip route 192.168.21.192 255.255.255.224 192.168.21.253
+ip route 192.168.21.240 255.255.255.248 192.168.21.253
+ip route 192.168.21.248 255.255.255.252 192.168.21.253
+!
+! === Switches (SW1 - SW5) ===
+enable
+configure terminal
+hostname SW1   ! Tuong tu cho SW2, SW3, SW4, SW5
+end
+copy running-config startup-config
+\end{lstlisting}
+\end{minipage}
+
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{|l|l|l|l|l|c|X|}
+    \hline
+    \rowcolor{headtint}
+    \textbf{Pool DHCP / Server} & \textbf{IP / Start IP} & \textbf{Mask} & \textbf{Gateway} & \textbf{DNS} & \textbf{Max} & \textbf{Ghi chú dịch vụ} \\
+    \hline
+    Pool \texttt{Sales} & \texttt{192.168.21.2} & \texttt{.128} & \texttt{.1} & \texttt{.242} & 100 & DHCP-DNS (\texttt{.242}): bật DHCP, DNS; tắt HTTP \\
+    \rowcolor{rowalt}
+    Pool \texttt{Marketing} & \texttt{192.168.21.130} & \texttt{.192} & \texttt{.129} & \texttt{.242} & 50 & DNS A record: \texttt{www.nhom21.lab $\rightarrow$ .243} \\
+    Pool \texttt{IT} & \texttt{192.168.21.194} & \texttt{.224} & \texttt{.193} & \texttt{.242} & 25 & WEB (\texttt{.243}): bật HTTP; tắt DHCP, DNS \\
+    \rowcolor{rowalt}
+    Pool \texttt{HR} & \texttt{192.168.21.226} & \texttt{.240} & \texttt{.225} & \texttt{.242} & 12 & \texttt{index.html}: bảng 3 thành viên (tổng 100\%) \\
+    \hline
+  \end{tabularx}
+  \caption{Cấu hình 4 DHCP Pool trên \texttt{DHCP-DNS} và dịch vụ trên 2 máy chủ.}
+  \label{tab:services_cfg}
+\end{table}
+
+\subsection{Yêu cầu 1: Kiểm chứng giao diện Router (\texttt{show ip interface brief})}
+\begin{figure}[H]
+  \centering
+  \framedimg[width=0.90\textwidth]{p1_r1_brief.png}\\[4pt]
+  \framedimg[width=0.90\textwidth]{p1_r2_brief.png}\\[4pt]
+  \framedimg[width=0.90\textwidth]{p1_r3_brief.png}
+  \caption{Kết quả \texttt{show ip interface brief} trên R1, R2, R3 (cổng \texttt{FastEthernet1/0} đã hoạt động \texttt{up/up}).}
+  \label{fig:brief}
+\end{figure}
+
+% ======================================================================
+% TRANG 5: YÊU CẦU 2 — SHOW IP ROUTE + PING 15 Ô
+% ======================================================================
+\subsection{Yêu cầu 2: Định tuyến tĩnh \& Bảng kiểm tra Ping 15 ô}
+Cả 3 bảng định tuyến đều hiển thị đủ \textbf{7 subnet} (\textbf{3 \texttt{C}} + \textbf{4 \texttt{S}}), có dòng \texttt{Gateway of last resort is not set} xác nhận \textbf{không sử dụng \texttt{0.0.0.0/0}}.
+\begin{figure}[H]
+  \centering
+  \framedimg[width=0.73\textwidth]{p2_r1_route.png}\\[4pt]
+  \framedimg[width=0.73\textwidth]{p2_r2_route.png}\\[4pt]
+  \framedimg[width=0.73\textwidth]{p2_r3_route.png}
+  \caption{Bảng định tuyến \texttt{show ip route} trên R1, R2, R3 (đủ 7 subnet, không có \texttt{default route}).}
+  \label{fig:route}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.18}
+  \begin{tabularx}{0.92\textwidth}{|l|*{6}{>{\centering\arraybackslash}X|}}
+    \hline
+    \rowcolor{headtint}
+    \textbf{Ping from \textbackslash\ to} & \textbf{PC-S2} & \textbf{PC-IT1} & \textbf{PC-M1} & \textbf{PC-HR1} & \textbf{DHCP-DNS} & \textbf{WEB} \\
+    \hline
+    \textbf{PC-S1} & \textbf{OK} & \textbf{OK} & \textbf{OK} & \textbf{OK} & \textbf{OK} & \textbf{OK} \\
+    \rowcolor{rowalt}
+    \textbf{PC-IT1} & --- & --- & \textbf{OK} & \textbf{OK} & \textbf{OK} & \textbf{OK} \\
+    \textbf{PC-M2} & --- & --- & --- & \textbf{OK} & \textbf{OK} & \textbf{OK} \\
+    \rowcolor{rowalt}
+    \textbf{PC-HR1} & --- & --- & --- & --- & \textbf{OK} & \textbf{OK} \\
+    \hline
+  \end{tabularx}
+  \caption{Kết quả kiểm tra Ping 15 ô khi PC dùng IP tĩnh tạm (\textbf{15/15 OK}).}
+  \label{tab:ping}
+\end{table}
+
+% ======================================================================
+% TRANG 6: YÊU CẦU 3 — RELAY + BẢNG DHCP + IPCONFIG 4 LAN
+% ======================================================================
+\subsection{Yêu cầu 3: Dịch vụ DHCP Relay, DNS và Web}
+\begin{figure}[H]
+  \centering
+  \framedimg[width=0.47\textwidth]{p2_helper_r1.png}\hfill
+  \framedimg[width=0.47\textwidth]{p2_helper_r3.png}
+  \caption{Kiểm tra \texttt{show running-config | include helper} trên R1 và R3 (đủ 4 cổng Relay).}
+  \label{fig:helper}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.16}
+  \begin{tabularx}{\textwidth}{|l|l|X|l|l|l|}
+    \hline
+    \rowcolor{headtint}
+    \textbf{Thiết bị} & \textbf{LAN} & \textbf{IP nhận từ DHCP} & \textbf{Subnet Mask} & \textbf{Default Gateway} & \textbf{DNS Server} \\
+    \hline
+    PC-S1 & Sales & \texttt{192.168.21.4} & \texttt{255.255.255.128} & \texttt{192.168.21.1} & \texttt{192.168.21.242} \\
+    \rowcolor{rowalt}
+    PC-S2 & Sales & \texttt{192.168.21.3} & \texttt{255.255.255.128} & \texttt{192.168.21.1} & \texttt{192.168.21.242} \\
+    PC-IT1 & IT & \texttt{192.168.21.194} & \texttt{255.255.255.224} & \texttt{192.168.21.193} & \texttt{192.168.21.242} \\
+    \rowcolor{rowalt}
+    PC-M1 & Marketing & \texttt{192.168.21.130} & \texttt{255.255.255.192} & \texttt{192.168.21.129} & \texttt{192.168.21.242} \\
+    PC-M2 & Marketing & \texttt{192.168.21.131} & \texttt{255.255.255.192} & \texttt{192.168.21.129} & \texttt{192.168.21.242} \\
+    \rowcolor{rowalt}
+    PC-HR1 & HR & \texttt{192.168.21.226} & \texttt{255.255.255.240} & \texttt{192.168.21.225} & \texttt{192.168.21.242} \\
+    \hline
+  \end{tabularx}
+  \caption{Địa chỉ IP thực tế 6 PC nhận được từ máy chủ \texttt{DHCP-DNS} (không chứa gateway, không vượt broadcast).}
+  \label{tab:dhcp}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \framedimg[width=0.475\textwidth]{p2_dhcp_sales.png}\hfill
+  \framedimg[width=0.475\textwidth]{p2_dhcp_it.png}\\[5pt]
+  \framedimg[width=0.475\textwidth]{p2_dhcp_marketing.png}\hfill
+  \framedimg[width=0.475\textwidth]{p2_dhcp_hr.png}
+  \caption{Kiểm chứng \texttt{ipconfig /all} trên đủ 4 LAN (Sales, IT, Marketing, HR).}
+  \label{fig:dhcp}
+\end{figure}
+
+% ======================================================================
+% TRANG 7: DNS + WEB 4 LAN (GỌN 1 TRANG ĐẦY ĐẶN)
+% ======================================================================
+\begin{figure}[H]
+  \centering
+  \framedimg[width=0.44\textwidth]{p2_dns_sales.png}\hspace{0.5cm}
+  \framedimg[width=0.44\textwidth]{p2_dns_it.png}\\[5pt]
+  \framedimg[width=0.44\textwidth]{p2_dns_marketing.png}\hspace{0.5cm}
+  \framedimg[width=0.44\textwidth]{p2_dns_hr.png}
+  \caption{Kiểm chứng \texttt{nslookup www.nhom21.lab} trả về \texttt{192.168.21.243} trên đủ 4 LAN.}
+  \label{fig:dns}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \framedimg[width=0.475\textwidth]{p2_web_sales.png}\hfill
+  \framedimg[width=0.475\textwidth]{p2_web_it.png}\\[5pt]
+  \framedimg[width=0.475\textwidth]{p2_web_marketing.png}\hfill
+  \framedimg[width=0.475\textwidth]{p2_web_hr.png}
+  \caption{Kiểm chứng truy cập \texttt{http://www.nhom21.lab} trên đủ 4 LAN (bảng thành viên khớp 100\% Trang 1).}
+  \label{fig:web}
+\end{figure}
+
+% ======================================================================
+% TRANG 8–9: 5 CÂU HỎI PART 2
+% ======================================================================
+\subsection{Trả lời 5 Câu hỏi Part 2 (Có bằng chứng)}
+\label{sec:p2q}
+
+\textbf{Câu 1: Số static route mỗi router cần \& vì sao \texttt{R1} cần route đến link \texttt{R2--R3}?} \\
+Toàn mạng có \textbf{7 subnet}; mỗi router kết nối trực tiếp (\texttt{C}) với \textbf{3 subnet} nên cần đúng \textbf{4 static route (\texttt{S})} để hội tụ. Dù link \texttt{R2--R3} (\texttt{192.168.21.252/30}) không có PC đầu cuối, trên đó vẫn tồn tại 2 IP thực tế của router (\texttt{R2 Fa0/1 = .253}, \texttt{R3 Fa0/1 = .254}). Khi tạm xóa route \texttt{.252/30} trên \texttt{R1} và ping \texttt{192.168.21.254} từ \texttt{PC-S1}, \texttt{R1} drop gói và trả về \textit{Reply from 192.168.21.1: Destination host unreachable} (\texttt{100\% loss}). Route này cũng đảm bảo gói ICMP điều khiển (\textit{Time Exceeded} khi \texttt{tracert}) được chẩn đoán thông suốt.
+\begin{figure}[H]
+  \centering
+  \framedimg[width=0.68\textwidth]{p2_q1_ping_fail.png}
+  \caption{Bằng chứng Part 2 Q1: ping \texttt{192.168.21.254} thất bại khi thiếu route \texttt{.252/30} trên R1.}
+\end{figure}
+
+\textbf{Câu 2: Thay 2 route Sales \& IT trên \texttt{R2} bằng \texttt{192.168.21.0/24} (Longest Prefix Match)} \\
+Mạng \textbf{vẫn hoạt động đúng}. Khi \texttt{R2} tra cứu bảng định tuyến theo quy tắc \textbf{Longest Prefix Match}, nếu nhiều route cùng khớp thì router luôn chọn route có prefix dài nhất (nhiều bit \texttt{1} nhất):
+\begin{itemize}
+  \item Đích \texttt{Marketing} (\texttt{192.168.21.128/26}): khớp cả \texttt{/24} (via \texttt{R1}) lẫn \texttt{/26} (via \texttt{R3}). Vì \textbf{\texttt{/26 > /24}} nên gói \textbf{vẫn đi về \texttt{R3}} (\texttt{192.168.21.254}).
+  \item Đích \texttt{HR} (\texttt{192.168.21.224/28}): khớp cả \texttt{/24} (via \texttt{R1}) lẫn \texttt{/28} (via \texttt{R3}). Vì \textbf{\texttt{/28 > /24}} nên gói \textbf{vẫn đi về \texttt{R3}} (\texttt{192.168.21.254}).
+  \item Chỉ các gói tới \texttt{Sales} và \texttt{IT} (không khớp \texttt{/26}, \texttt{/28}, \texttt{/29}, \texttt{/30}) mới khớp duy nhất \texttt{/24} để đi về \texttt{R1} (\texttt{192.168.21.249}).
+\end{itemize}
+
+\textbf{Câu 3: Gán IP cùng subnet \texttt{Fa0/0} cho \texttt{R1 Fa1/0}} \\
+Router từ chối cấu hình và báo lỗi \texttt{\% 192.168.21.0 overlaps with FastEthernet0/0}. Hai cổng của cùng một router bắt buộc thuộc hai subnet khác nhau vì mỗi cổng định nghĩa một \textbf{miền broadcast (broadcast domain) độc lập}; nếu trùng subnet sẽ gây mơ hồ bảng định tuyến (ambiguous routing) và không thể xác định cổng ra để phát ARP chính xác.
+\begin{figure}[H]
+  \centering
+  \framedimg[width=0.68\textwidth]{p2_q3_overlap.png}
+  \caption{Bằng chứng Part 2 Q3: thông báo lỗi \texttt{overlaps with FastEthernet0/0} trên R1.}
+\end{figure}
+
+\textbf{Câu 4: Thay đổi gói \texttt{DHCP Discover} trước và sau khi qua \texttt{R1}}
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \renewcommand{\arraystretch}{1.18}
+  \begin{tabularx}{\textwidth}{|l|c|c|c|X|}
+    \hline
+    \rowcolor{headtint}
+    \textbf{Trường gói tin} & \textbf{Trước R1 (PC-S1)} & \textbf{Sau R1 (tại R2)} & \textbf{UDP Port} & \textbf{Giải thích} \\
+    \hline
+    \textbf{Source IP} & \texttt{0.0.0.0} & \texttt{192.168.21.1} & \texttt{68 $\rightarrow$ 67} & PC chưa có IP; R1 đóng gói lại với tư cách Relay Agent \\
+    \rowcolor{rowalt}
+    \textbf{Destination IP} & \texttt{255.255.255.255} & \texttt{192.168.21.242} & \texttt{68 $\rightarrow$ 67} & Đổi broadcast sang unicast tới \texttt{ip helper-address} \\
+    \textbf{\texttt{giaddr}} & \texttt{0.0.0.0} & \texttt{192.168.21.1} & \texttt{68 $\rightarrow$ 67} & Ghi IP cổng vào (\texttt{R1 Fa0/0}) để server chọn đúng pool \textbf{Sales} \\
+    \hline
+  \end{tabularx}
+  \caption{So sánh gói \texttt{DHCP Discover} trước và sau khi đi qua \texttt{R1}.}
+  \label{tab:dhcp_discover}
+\end{table}
+Khi nhận gói unicast từ \texttt{R1}, server \texttt{DHCP-DNS} đọc trường \texttt{giaddr = 192.168.21.1}, đối chiếu với dải mạng/gateway của 4 pool và cấp phát một IP còn trống từ pool \textbf{Sales} (\texttt{192.168.21.2 -- .101}).
+\begin{figure}[H]
+  \centering
+  \framedimg[width=0.315\textwidth]{p2_q4_discover_before.png}\hfill
+  \framedimg[width=0.315\textwidth]{p2_q4_discover_after.png}\hfill
+  \framedimg[width=0.315\textwidth]{p2_q4_discover_after_giaddr.png}
+  \caption{Bằng chứng Part 2 Q4: DHCP Discover trước R1, sau R1 và trường \texttt{RELAY AGENT ADDRESS (giaddr)}.}
+\end{figure}
+
+\textbf{Câu 5: Thứ tự giao thức khi mở \url{http://www.nhom21.lab} (Kurose \& Ross Ch. 2--3)}
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \renewcommand{\arraystretch}{1.18}
+  \begin{tabularx}{\textwidth}{|c|l|l|l|X|}
+    \hline
+    \rowcolor{headtint}
+    \textbf{Bước} & \textbf{Giao thức / Thông điệp} & \textbf{Tầng (Layer)} & \textbf{Transport \& Port} & \textbf{Mục đích} \\
+    \hline
+    1 & \textbf{ARP} (Request / Reply) & Link Layer (L2) & EtherType \texttt{0x0806} & Phân giải IP Default Gateway thành MAC đích \\
+    \rowcolor{rowalt}
+    2 & \textbf{DNS} (Query / Response) & Application (L7) & \textbf{UDP Port 53} & Phân giải \texttt{www.nhom21.lab $\rightarrow$ 192.168.21.243} \\
+    3 & \textbf{TCP 3-Way Handshake} & Transport (L4) & \textbf{TCP Port 80} & Bắt tay \texttt{SYN $\rightarrow$ SYN-ACK $\rightarrow$ ACK} với \texttt{WEB} \\
+    \rowcolor{rowalt}
+    4 & \textbf{HTTP} (\texttt{GET /} $\rightarrow$ \texttt{200 OK}) & Application (L7) & \textbf{TCP Port 80} & Tải nội dung trang \texttt{index.html} của nhóm \\
+    5 & \textbf{TCP Teardown} (\texttt{FIN/ACK}) & Transport (L4) & \textbf{TCP Port 80} & Đóng kết nối TCP sau khi truyền xong \\
+    \hline
+  \end{tabularx}
+  \caption{Trình tự giao thức khi mở \texttt{http://www.nhom21.lab} (trường hợp cache ARP/DNS ban đầu trống).}
+  \label{tab:http_flow}
+\end{table}
+
+% ======================================================================
+% PHẦN 3: PHÂN TÍCH IP, MAC VÀ TTL QUA TỪNG CHẶNG
+% ======================================================================
+\section{Phần 3: Phân tích IP, MAC và TTL qua từng chặng}
+
+\subsection{Chuẩn bị: Bảng địa chỉ MAC thật của Router \& PC}
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \renewcommand{\arraystretch}{1.16}
+  \begin{tabularx}{\textwidth}{|l|l|X||l|l|X|}
+    \hline
+    \rowcolor{headtint}
+    \textbf{Cổng Router} & \textbf{Địa chỉ IP} & \textbf{MAC thật} & \textbf{PC} & \textbf{IP DHCP} & \textbf{MAC thật} \\
+    \hline
+    R1 Fa0/0 & \texttt{192.168.21.1} & \texttt{0001.426A.E101} & PC-S1 & \texttt{192.168.21.4} & \texttt{000D.BD7A.342B} \\
+    \rowcolor{rowalt}
+    R1 Fa1/0 & \texttt{192.168.21.193} & \texttt{0006.2A6D.A6E4} & PC-S2 & \texttt{192.168.21.3} & \texttt{0090.0CC6.5E9D} \\
+    R1 Fa0/1 & \texttt{192.168.21.249} & \texttt{0001.426A.E102} & PC-IT1 & \texttt{192.168.21.194} & \texttt{0060.5C75.EC69} \\
+    \rowcolor{rowalt}
+    R2 Fa0/0 & \texttt{192.168.21.250} & \texttt{0090.2BE0.7C01} & PC-M1 & \texttt{192.168.21.130} & \texttt{0002.162D.DEE3} \\
+    R2 Fa0/1 & \texttt{192.168.21.253} & \texttt{0090.2BE0.7C02} & PC-M2 & \texttt{192.168.21.131} & \texttt{0001.4301.2ECC} \\
+    \rowcolor{rowalt}
+    R2 Fa1/0 & \texttt{192.168.21.241} & \texttt{0060.4792.1D96} & PC-HR1 & \texttt{192.168.21.226} & \texttt{0050.0FD8.0C74} \\
+    R3 Fa0/0 & \texttt{192.168.21.129} & \texttt{00D0.BC40.BD01} & \multicolumn{3}{l|}{\textit{Cache ARP/MAC đã xóa sạch trước khi đo}} \\
+    \rowcolor{rowalt}
+    R3 Fa1/0 & \texttt{192.168.21.225} & \texttt{000D.BDA6.6952} & \multicolumn{3}{l|}{\textit{Simulation Mode chỉ lọc \texttt{ARP} và \texttt{ICMP}}} \\
+    R3 Fa0/1 & \texttt{192.168.21.254} & \texttt{00D0.BC40.BD02} & \multicolumn{3}{l|}{} \\
+    \hline
+  \end{tabularx}
+  \caption{Bảng địa chỉ MAC thật của 9 cổng router và 6 PC thu thập từ \texttt{Lab.pkt}.}
+  \label{tab:mac}
+\end{table}
+
+\subsection{Scenario A: Cùng subnet (\texttt{PC-S1} ping \texttt{PC-S2})}
+\begin{itemize}
+  \item \textbf{IP trong ARP Request}: \texttt{PC-S1} hỏi trực tiếp MAC của \textbf{\texttt{192.168.21.3}} (\texttt{PC-S2}, cùng subnet \texttt{192.168.21.0/25}).
+  \item \textbf{Destination MAC khung ICMP}: Là MAC của chính \texttt{PC-S2} (\textbf{\texttt{0090.0CC6.5E9D}}).
+  \item \textbf{Có qua \texttt{R1} không?}: \textbf{Không} --- khung đi trực tiếp \texttt{PC-S1 $\rightarrow$ SW1 $\rightarrow$ PC-S2} ở tầng L2.
+\end{itemize}
+\begin{figure}[H]
+  \centering
+  \framedimg[width=0.45\textwidth]{p3_scenA_arp.png}\hspace{0.5cm}
+  \framedimg[width=0.45\textwidth]{p3_scenA_icmp.png}
+  \caption{Bằng chứng Scenario A: ARP Request (\texttt{PC-S1}) và PDU Details gói ICMP (\texttt{SW1}).}
+  \label{fig:scenA}
+\end{figure}
+
+\subsection{Scenario B: Qua 1 Router (\texttt{PC-S1} ping \texttt{PC-IT1})}
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \renewcommand{\arraystretch}{1.18}
+  \begin{tabularx}{\textwidth}{|X|c|c|c|c|c|}
+    \hline
+    \rowcolor{headtint}
+    \textbf{Segment} & \textbf{Source MAC} & \textbf{Destination MAC} & \textbf{Source IP} & \textbf{Destination IP} & \textbf{TTL} \\
+    \hline
+    \texttt{PC-S1 $\rightarrow$ R1 Fa0/0} & \texttt{000D.BD7A.342B} & \texttt{0001.426A.E101} & \texttt{192.168.21.4} & \texttt{192.168.21.194} & \textbf{128} \\
+    \rowcolor{rowalt}
+    \texttt{R1 Fa1/0 $\rightarrow$ PC-IT1} & \texttt{0006.2A6D.A6E4} & \texttt{0060.5C75.EC69} & \texttt{192.168.21.4} & \texttt{192.168.21.194} & \textbf{127} \\
+    \hline
+  \end{tabularx}
+  \caption{Giá trị thật từ PDU Details qua 2 chặng trong Scenario B.}
+  \label{tab:scenB}
+\end{table}
+\begin{figure}[H]
+  \centering
+  \framedimg[width=0.45\textwidth]{p3_scenB_seg1.png}\hspace{0.5cm}
+  \framedimg[width=0.45\textwidth]{p3_scenB_seg2.png}
+  \caption{PDU Details 2 chặng trong Scenario B (\texttt{R1} Inbound và \texttt{PC-IT1} Inbound).}
+  \label{fig:scenB}
+\end{figure}
+
+\subsection{Scenario C: Qua 3 Router (\texttt{PC-S1} ping \texttt{PC-M1})}
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \renewcommand{\arraystretch}{1.18}
+  \begin{tabularx}{\textwidth}{|X|c|c|c|c|c|}
+    \hline
+    \rowcolor{headtint}
+    \textbf{Hop (First ICMP Echo Request)} & \textbf{Source MAC} & \textbf{Destination MAC} & \textbf{Source IP} & \textbf{Destination IP} & \textbf{TTL} \\
+    \hline
+    \texttt{1. PC-S1 $\rightarrow$ SW1 $\rightarrow$ R1 Fa0/0} & \texttt{000D.BD7A.342B} & \texttt{0001.426A.E101} & \texttt{192.168.21.4} & \texttt{192.168.21.130} & \textbf{128} \\
+    \rowcolor{rowalt}
+    \texttt{2. R1 Fa0/1 $\rightarrow$ R2 Fa0/0} & \texttt{0001.426A.E102} & \texttt{0090.2BE0.7C01} & \texttt{192.168.21.4} & \texttt{192.168.21.130} & \textbf{127} \\
+    \texttt{3. R2 Fa0/1 $\rightarrow$ R3 Fa0/1} & \texttt{0090.2BE0.7C02} & \texttt{00D0.BC40.BD02} & \texttt{192.168.21.4} & \texttt{192.168.21.130} & \textbf{126} \\
+    \rowcolor{rowalt}
+    \texttt{4. R3 Fa0/0 $\rightarrow$ SW3 $\rightarrow$ PC-M1} & \texttt{00D0.BC40.BD01} & \texttt{0002.162D.DEE3} & \texttt{192.168.21.4} & \texttt{192.168.21.130} & \textbf{125} \\
+    \hline
+  \end{tabularx}
+  \caption{Giá trị thật từ PDU Details qua 4 hop của gói ICMP Echo Request đầu tiên trong Scenario C.}
+  \label{tab:scenC}
+\end{table}
+\begin{figure}[H]
+  \centering
+  \framedimg[width=0.45\textwidth]{p3_scenC_hop1.png}\hspace{0.5cm}
+  \framedimg[width=0.45\textwidth]{p3_scenC_hop2.png}\\[5pt]
+  \framedimg[width=0.45\textwidth]{p3_scenC_hop3.png}\hspace{0.5cm}
+  \framedimg[width=0.45\textwidth]{p3_scenC_hop4.png}
+  \caption{PDU Details cả 4 hop trong Scenario C (\texttt{R1}, \texttt{R2}, \texttt{R3}, \texttt{PC-M1}).}
+  \label{fig:scenC}
+\end{figure}
+
+% ======================================================================
+% 7 CÂU HỎI PART 3 & KẾT LUẬN
+% ======================================================================
+\subsection{Trả lời 7 Câu hỏi Part 3 \& Kết luận}
+\label{sec:p3q}
+
+\textbf{Câu 1}: Trong Scenario C, \texttt{PC-S1} gửi ARP Request cho \textbf{Default Gateway (\texttt{192.168.21.1})}, không hỏi MAC của \texttt{PC-M1}. Áp dụng phép toán \textbf{AND bit} với subnet mask của \texttt{PC-S1} (\texttt{255.255.255.128} $\rightarrow$ octet cuối \texttt{10000000}):
+\begin{itemize}
+  \item \texttt{PC-S1} (\texttt{192.168.21.4}, octet cuối \texttt{00000100}) \texttt{AND} \texttt{10000000} $= \mathbf{00000000} \Rightarrow \mathbf{192.168.21.0}$.
+  \item \texttt{PC-M1} (\texttt{192.168.21.130}, octet cuối \texttt{10000010}) \texttt{AND} \texttt{10000000} $= \mathbf{10000000} \Rightarrow \mathbf{192.168.21.128}$.
+\end{itemize}
+Vì \texttt{192.168.21.0 $\ne$ 192.168.21.128}, \texttt{PC-S1} xác định \texttt{PC-M1} ở khác subnet nên phải gửi khung Ethernet tới Gateway.
+
+\textbf{Câu 2}: Trong lần ping đầu tiên (khi mọi bảng ARP đã xóa sạch), xảy ra \textbf{4 cặp ARP Request/Reply} trên \textbf{4 subnet}: (1) \texttt{Sales} (\texttt{PC-S1 $\rightarrow$ R1 Fa0/0}), (2) \texttt{Link R1--R2} (\texttt{R1 $\rightarrow$ R2 Fa0/0}), (3) \texttt{Link R2--R3} (\texttt{R2 $\rightarrow$ R3 Fa0/1}), (4) \texttt{Marketing} (\texttt{R3 $\rightarrow$ PC-M1}). Gói ping đầu thường báo \textit{Request timed out} do thời gian đợi hoàn tất ARP qua 4 chặng vượt ngưỡng timeout; sang lần 2 trở đi ARP Cache đã lưu sẵn MAC nên thành công ngay.
+
+\textbf{Câu 3 \& Câu 4}:
+\begin{itemize}
+  \item \textbf{Câu 3 (Realtime \texttt{ping})}: Giá trị \textbf{\texttt{TTL = 125}} trong dòng Reply vì \texttt{PC-M1} khởi tạo gói Echo Reply với $\text{TTL} = 128$, đi qua 3 router (\texttt{R3, R2, R1}), mỗi router giảm 1 nên còn $128 - 3 = 125$.
+  \item \textbf{Câu 4 (\texttt{tracert})}: Gửi các gói thăm dò có $\text{TTL} = 1, 2, 3, 4\dots$ Mỗi router giảm TTL đi 1; khi $\text{TTL} = 0$, router hủy gói và trả về \textbf{\texttt{ICMP Time Exceeded}} kèm IP cổng vào, lần lượt phát hiện 4 hop: \texttt{.1 $\rightarrow$ .250 $\rightarrow$ .254 $\rightarrow$ .130}.
+\end{itemize}
+\begin{figure}[H]
+  \centering
+  \framedimg[width=0.47\textwidth]{p3_q3_ping_ttl.png}\hfill
+  \framedimg[width=0.47\textwidth]{p3_q4_tracert.png}
+  \caption{Bằng chứng Part 3 Q3 (\texttt{TTL=125} trong Reply) và Q4 (\texttt{tracert 192.168.21.130} qua 4 hop).}
+\end{figure}
+
+\textbf{Câu 5}: Sau Scenario C, bảng MAC trên \texttt{SW1} lưu 3 ánh xạ MAC $\leftrightarrow$ Port của \texttt{R1 Fa0/0} (\texttt{0001.426a.e101}, \texttt{Fa0/24}), \texttt{PC-S1} (\texttt{000d.bd7a.342b}, \texttt{Fa0/1}) và \texttt{PC-S2} (\texttt{0090.0cc6.5e9d}, \texttt{Fa0/2}). Bảng ARP trên \texttt{R2} gồm 7 entry thuộc các subnet nối trực tiếp với \texttt{R2}: 3 cổng của \texttt{R2} (\texttt{.241, .250, .253}), 2 server (\texttt{.242, .243} qua \texttt{Fa1/0}), \texttt{R1 Fa0/1} (\texttt{.249} qua \texttt{Fa0/0}) và \texttt{R3 Fa0/1} (\texttt{.254} qua \texttt{Fa0/1}). Bảng ARP của \texttt{R2} \textbf{không chứa MAC của \texttt{PC-S1}} vì ARP là giao thức L2 chỉ hoạt động trong cùng broadcast domain và không đi qua router.
+\begin{figure}[H]
+  \centering
+  \framedimg[width=0.43\textwidth]{p3_q5_sw1_mac.png}\hfill
+  \framedimg[width=0.52\textwidth]{p3_q5_r2_arp.png}
+  \caption{Bằng chứng Part 3 Q5: \texttt{show mac address-table} (SW1) và \texttt{show arp} (R2).}
+\end{figure}
+
+\textbf{Câu 6}: Trong Bảng~\ref{tab:scenB}, \textit{Destination MAC} của chặng 1 (\texttt{0001.426A.E101} -- \texttt{R1 Fa0/0}) \textbf{khác} \textit{Source MAC} của chặng 2 (\texttt{0006.2A6D.A6E4} -- \texttt{R1 Fa1/0}). Điều này chứng tỏ \textbf{mỗi cổng (interface) của router sở hữu một địa chỉ MAC độc lập riêng biệt}.
+
+\textbf{Câu 7 -- Kết luận tổng hợp}:
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \renewcommand{\arraystretch}{1.24}
+  \begin{tabularx}{\textwidth}{|l|c|c|X|}
+    \hline
+    \rowcolor{headtint}
+    \textbf{Trường} & \textbf{Qua Switch (L2)} & \textbf{Qua Router (L3)} & \textbf{Giải thích \& Bằng chứng cụ thể (Bảng~\ref{tab:scenB} \& Bảng~\ref{tab:scenC})} \\
+    \hline
+    \textbf{Source IP} & Giữ nguyên & Giữ nguyên & Định danh đầu cuối (không NAT). Bảng~\ref{tab:scenB} (cả 2 chặng) và Bảng~\ref{tab:scenC} (Hop 1--4) đều giữ nguyên \texttt{192.168.21.4}. \\
+    \rowcolor{rowalt}
+    \textbf{Destination IP} & Giữ nguyên & Giữ nguyên & Router dùng để tra bảng định tuyến. Bảng~\ref{tab:scenB} giữ nguyên \texttt{192.168.21.194}; Bảng~\ref{tab:scenC} giữ nguyên \texttt{192.168.21.130} qua cả 4 hop. \\
+    \textbf{Source MAC} & Giữ nguyên & \textbf{THAY ĐỔI} & Switch chỉ chuyển tiếp khung; Router gỡ header cũ và đóng khung mới với Src MAC là MAC cổng ra. Bảng~\ref{tab:scenB}: \texttt{000D.BD7A.342B} $\rightarrow$ \texttt{0006.2A6D.A6E4}. Bảng~\ref{tab:scenC}: \texttt{000D.BD7A.342B} $\rightarrow$ \texttt{0001.426A.E102} $\rightarrow$ \texttt{0090.2BE0.7C02} $\rightarrow$ \texttt{00D0.BC40.BD01}. \\
+    \rowcolor{rowalt}
+    \textbf{Destination MAC} & Giữ nguyên & \textbf{THAY ĐỔI} & Router đặt Dst MAC là MAC của hop kế tiếp. Bảng~\ref{tab:scenB}: \texttt{0001.426A.E101} $\rightarrow$ \texttt{0060.5C75.EC69}. Bảng~\ref{tab:scenC}: \texttt{0001.426A.E101} $\rightarrow$ \texttt{0090.2BE0.7C01} $\rightarrow$ \texttt{00D0.BC40.BD02} $\rightarrow$ \texttt{0002.162D.DEE3}. \\
+    \textbf{TTL} & Giữ nguyên & \textbf{GIẢM ĐI 1} & Switch không xử lý IP header; Router giảm TTL đi 1 để chống vòng lặp định tuyến. Bảng~\ref{tab:scenB}: $128 \rightarrow 127$. Bảng~\ref{tab:scenC}: $128 \rightarrow 127 \rightarrow 126 \rightarrow 125$. \\
+    \hline
+  \end{tabularx}
+  \caption{Kết luận quy luật thay đổi IP, MAC, TTL khi gói tin đi qua Switch và Router.}
+  \label{tab:q7}
+\end{table}
+
+\end{document}
