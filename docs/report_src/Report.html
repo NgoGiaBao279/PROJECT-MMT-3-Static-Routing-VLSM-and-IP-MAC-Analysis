@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<title>PROJECT 3: Static Routing, VLSM and IP/MAC Analysis</title>
+<style>
+  body { font-family: "Times New Roman", serif; max-width: 900px; margin: 32px auto; color: #1e293b; line-height: 1.5; }
+  h1, h2, h3 { font-family: Arial, sans-serif; color: #1b365d; }
+  h2 { border-bottom: 2px solid #2b6cb0; padding-bottom: 4px; margin-top: 28px; }
+  h3 { color: #2b6cb0; }
+  .center { text-align: center; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 14px; }
+  th { background: #1b365d; color: #fff; padding: 8px; border: 1px solid #cbd5e1; }
+  td { padding: 6px 8px; border: 1px solid #cbd5e1; }
+  tr:nth-child(even) td { background: #f0f4f8; }
+  pre { background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px; font-size: 13px; overflow-x: auto; }
+  .placeholder { background: #fff8e1; border: 1px solid #d97706; color: #92400e; padding: 12px; text-align: center; margin: 10px 0; }
+  figcaption { text-align: center; font-style: italic; color: #64748b; margin-bottom: 14px; }
+  img { max-width: 100%; display: block; margin: 0 auto; }
+  .page-break { page-break-after: always; border: none; border-top: 1px dashed #cbd5e1; margin: 28px 0; }
+</style>
+</head>
+<body>
+<p class='center'>ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH</p><p class='center'>TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN</p><p class='center'>KHOA CÔNG NGHỆ THÔNG TIN</p><p class='center'>Giảng viên hướng dẫn:</p><p class='center'>ThS. Lê Ngọc Sơn</p><p class='center'>ThS. Nguyễn Thanh Quân</p><p class='center'>Sinh viên thực hiện &amp; Tỷ lệ đóng góp:</p><p class='center'>(Khớp 100% với trang index.html trên máy chủ WEB: http://www.nhom21.lab)</p><p class='center'>Phép tính XX: 9 + 5 + 7 = 21  (từ chữ số cuối MSSV: 25127279, 25127325, 25127527)</p><p class='center'>Block IP nhóm: 192.168.21.0/24  |  Tên miền DNS / Web: www.nhom21.lab (192.168.21.243)</p><hr class='page-break'/><h2>PHẦN 1: THIẾT KẾ ĐỊA CHỈ VLSM &amp; SƠ ĐỒ MẠNG LOGICAL (2.0đ)</h2><h3>1.1. Yêu cầu 1: Tính bit host (h) và Bảng quy hoạch VLSM (1.0đ)</h3><p>Từ block mạng 192.168.21.0/24, nhóm sắp xếp 7 subnet theo thứ tự số lượng host yêu cầu giảm dần và áp dụng công thức chọn số bit host h nhỏ nhất thỏa mãn 2^h - 2 &gt;= Hosts needed, với Prefix = /(32 - h) và kích thước khối = 2^h:<br/>1. Sales (100 hosts): 2^7 - 2 = 126 &gt;= 100 =&gt; h = 7, Prefix /25, Mask 255.255.255.128, kích thước 128.<br/>2. Marketing (50 hosts): 2^6 - 2 = 62 &gt;= 50 =&gt; h = 6, Prefix /26, Mask 255.255.255.192, kích thước 64.<br/>3. IT (25 hosts): 2^5 - 2 = 30 &gt;= 25 =&gt; h = 5, Prefix /27, Mask 255.255.255.224, kích thước 32.<br/>4. HR (12 hosts): 2^4 - 2 = 14 &gt;= 12 =&gt; h = 4, Prefix /28, Mask 255.255.255.240, kích thước 16.<br/>5. Server (5 hosts): 2^3 - 2 = 6 &gt;= 5 =&gt; h = 3, Prefix /29, Mask 255.255.255.248, kích thước 8.<br/>6. Link R1-R2 (2 hosts): 2^2 - 2 = 2 &gt;= 2 =&gt; h = 2, Prefix /30, Mask 255.255.255.252, kích thước 4.<br/>7. Link R2-R3 (2 hosts): 2^2 - 2 = 2 &gt;= 2 =&gt; h = 2, Prefix /30, Mask 255.255.255.252, kích thước 4.<br/>Tổng số địa chỉ đã cấp phát: 128 + 64 + 32 + 16 + 8 + 4 + 4 = 256 địa chỉ (vừa khít dải 192.168.21.0 - 192.168.21.255).</p><table>
+<tr><th>Subnet</th><th>Hosts</th><th>Prefix / Mask</th><th>Network</th><th>Host range (4 octet)</th><th>Broadcast</th><th>Gateway</th></tr>
+<tr><td>Sales</td><td>100</td><td>/25 (255.255.255.128)</td><td>192.168.21.0</td><td>192.168.21.1 - 192.168.21.126</td><td>192.168.21.127</td><td>192.168.21.1</td></tr>
+<tr><td>Marketing</td><td>50</td><td>/26 (255.255.255.192)</td><td>192.168.21.128</td><td>192.168.21.129 - 192.168.21.190</td><td>192.168.21.191</td><td>192.168.21.129</td></tr>
+<tr><td>IT</td><td>25</td><td>/27 (255.255.255.224)</td><td>192.168.21.192</td><td>192.168.21.193 - 192.168.21.222</td><td>192.168.21.223</td><td>192.168.21.193</td></tr>
+<tr><td>HR</td><td>12</td><td>/28 (255.255.255.240)</td><td>192.168.21.224</td><td>192.168.21.225 - 192.168.21.238</td><td>192.168.21.239</td><td>192.168.21.225</td></tr>
+<tr><td>Server</td><td>5</td><td>/29 (255.255.255.248)</td><td>192.168.21.240</td><td>192.168.21.241 - 192.168.21.246</td><td>192.168.21.247</td><td>192.168.21.241</td></tr>
+<tr><td>Link R1-R2</td><td>2</td><td>/30 (255.255.255.252)</td><td>192.168.21.248</td><td>192.168.21.249 - 192.168.21.250</td><td>192.168.21.251</td><td>—</td></tr>
+<tr><td>Link R2-R3</td><td>2</td><td>/30 (255.255.255.252)</td><td>192.168.21.252</td><td>192.168.21.253 - 192.168.21.254</td><td>192.168.21.255</td><td>—</td></tr>
+</table><h3>1.2. Yêu cầu 2: Sơ đồ mạng Logical &amp; Module NM-1FE-TX (1.0đ)</h3><p>Mỗi router Cisco 2811 mặc định chỉ có 2 cổng FastEthernet (Fa0/0 và Fa0/1), trong khi mỗi router cần kết nối 3 subnet riêng biệt. Nhóm tắt nguồn từng router trong tab Physical, gắn thêm 1 module NM-1FE-TX để bổ sung cổng FastEthernet1/0, rồi bật lại nguồn. Cáp nối giữa các router (R1 Fa0/1 &lt;-&gt; R2 Fa0/0 và R2 Fa0/1 &lt;-&gt; R3 Fa0/1) dùng cáp Crossover; các kết nối Router-Switch và Switch-PC/Server dùng cáp Straight-through.</p><figure><img src='../screenshots_highlighted/p1_topology_full.png' alt='Hình 1.1: Sơ đồ mạng Logical hoàn chỉnh sau khi cập nhật nhãn IP DHCP của 6 PC.'/><figcaption>Hình 1.1: Sơ đồ mạng Logical hoàn chỉnh sau khi cập nhật nhãn IP DHCP của 6 PC.</figcaption></figure><hr class='page-break'/><h2>PHẦN 2: CẤU HÌNH IP, STATIC ROUTING &amp; DỊCH VỤ MẠNG (5.75đ)</h2><h3>2.1. Bộ lệnh CLI cấu hình Router &amp; Switch đã sử dụng</h3><p>Switches (SW1 - SW5): Chỉ đặt hostname, giữ cấu hình mặc định (không VLAN, không IP).</p><pre>enable
+configure terminal
+hostname SW1   ! Tuong tu cho SW2, SW3, SW4, SW5
+end
+copy running-config startup-config</pre><pre>! === R1 ===
+hostname R1
+interface FastEthernet0/0
+ ip address 192.168.21.1 255.255.255.128
+ ip helper-address 192.168.21.242
+ no shutdown
+interface FastEthernet1/0
+ ip address 192.168.21.193 255.255.255.224
+ ip helper-address 192.168.21.242
+ no shutdown
+interface FastEthernet0/1
+ ip address 192.168.21.249 255.255.255.252
+ no shutdown
+ip route 192.168.21.128 255.255.255.192 192.168.21.250
+ip route 192.168.21.224 255.255.255.240 192.168.21.250
+ip route 192.168.21.240 255.255.255.248 192.168.21.250
+ip route 192.168.21.252 255.255.255.252 192.168.21.250</pre><pre>! === R2 ===
+hostname R2
+interface FastEthernet0/0
+ ip address 192.168.21.250 255.255.255.252
+ no shutdown
+interface FastEthernet0/1
+ ip address 192.168.21.253 255.255.255.252
+ no shutdown
+interface FastEthernet1/0
+ ip address 192.168.21.241 255.255.255.248
+ no shutdown
+ip route 192.168.21.0 255.255.255.128 192.168.21.249
+ip route 192.168.21.192 255.255.255.224 192.168.21.249
+ip route 192.168.21.128 255.255.255.192 192.168.21.254
+ip route 192.168.21.224 255.255.255.240 192.168.21.254</pre><pre>! === R3 ===
+hostname R3
+interface FastEthernet0/0
+ ip address 192.168.21.129 255.255.255.192
+ ip helper-address 192.168.21.242
+ no shutdown
+interface FastEthernet1/0
+ ip address 192.168.21.225 255.255.255.240
+ ip helper-address 192.168.21.242
+ no shutdown
+interface FastEthernet0/1
+ ip address 192.168.21.254 255.255.255.252
+ no shutdown
+ip route 192.168.21.0 255.255.255.128 192.168.21.253
+ip route 192.168.21.192 255.255.255.224 192.168.21.253
+ip route 192.168.21.240 255.255.255.248 192.168.21.253
+ip route 192.168.21.248 255.255.255.252 192.168.21.253</pre><h3>2.2. Yêu cầu 1: Kiểm chứng giao diện Router (1.0đ)</h3><figure><img src='../screenshots_highlighted/p1_r1_brief.png' alt='Hình 2.1: Kết quả show ip interface brief trên R1.'/><figcaption>Hình 2.1: Kết quả show ip interface brief trên R1.</figcaption></figure><figure><img src='../screenshots_highlighted/p1_r2_brief.png' alt='Hình 2.2: Kết quả show ip interface brief trên R2.'/><figcaption>Hình 2.2: Kết quả show ip interface brief trên R2.</figcaption></figure><figure><img src='../screenshots_highlighted/p1_r3_brief.png' alt='Hình 2.3: Kết quả show ip interface brief trên R3.'/><figcaption>Hình 2.3: Kết quả show ip interface brief trên R3.</figcaption></figure><h3>2.3. Yêu cầu 2: Định tuyến tĩnh &amp; Bảng kiểm tra Ping 15 ô (1.5đ)</h3><figure><img src='../screenshots_highlighted/p2_r1_route.png' alt='Hình 2.4: Bảng định tuyến show ip route trên R1 (đủ 7 subnet).'/><figcaption>Hình 2.4: Bảng định tuyến show ip route trên R1 (đủ 7 subnet).</figcaption></figure><figure><img src='../screenshots_highlighted/p2_r2_route.png' alt='Hình 2.5: Bảng định tuyến show ip route trên R2 (đủ 7 subnet).'/><figcaption>Hình 2.5: Bảng định tuyến show ip route trên R2 (đủ 7 subnet).</figcaption></figure><figure><img src='../screenshots_highlighted/p2_r3_route.png' alt='Hình 2.6: Bảng định tuyến show ip route trên R3 (đủ 7 subnet).'/><figcaption>Hình 2.6: Bảng định tuyến show ip route trên R3 (đủ 7 subnet).</figcaption></figure><table>
+<tr><th>Ping from \ to</th><th>PC-S2</th><th>PC-IT1</th><th>PC-M1</th><th>PC-HR1</th><th>DHCP-DNS</th><th>WEB</th></tr>
+<tr><td>**PC-S1**</td><td>OK</td><td>OK</td><td>OK</td><td>OK</td><td>OK</td><td>OK</td></tr>
+<tr><td>**PC-IT1**</td><td>—</td><td>—</td><td>OK</td><td>OK</td><td>OK</td><td>OK</td></tr>
+<tr><td>**PC-M2**</td><td>—</td><td>—</td><td>—</td><td>OK</td><td>OK</td><td>OK</td></tr>
+<tr><td>**PC-HR1**</td><td>—</td><td>—</td><td>—</td><td>—</td><td>OK</td><td>OK</td></tr>
+</table><h3>2.4. Yêu cầu 3: Dịch vụ DHCP Relay, DNS và Web (2.0đ)</h3><figure><img src='../screenshots_highlighted/p2_helper_r1.png' alt='Hình 2.7a: Kiểm tra ip helper-address 192.168.21.242 trên R1.'/><figcaption>Hình 2.7a: Kiểm tra ip helper-address 192.168.21.242 trên R1.</figcaption></figure><figure><img src='../screenshots_highlighted/p2_helper_r3.png' alt='Hình 2.7b: Kiểm tra ip helper-address 192.168.21.242 trên R3.'/><figcaption>Hình 2.7b: Kiểm tra ip helper-address 192.168.21.242 trên R3.</figcaption></figure><table>
+<tr><th>Thiết bị</th><th>LAN</th><th>IP nhận từ DHCP</th><th>Subnet Mask</th><th>Default Gateway</th><th>DNS Server</th></tr>
+<tr><td>PC-S1</td><td>Sales</td><td>192.168.21.4</td><td>255.255.255.128</td><td>192.168.21.1</td><td>192.168.21.242</td></tr>
+<tr><td>PC-S2</td><td>Sales</td><td>192.168.21.3</td><td>255.255.255.128</td><td>192.168.21.1</td><td>192.168.21.242</td></tr>
+<tr><td>PC-IT1</td><td>IT</td><td>192.168.21.194</td><td>255.255.255.224</td><td>192.168.21.193</td><td>192.168.21.242</td></tr>
+<tr><td>PC-M1</td><td>Marketing</td><td>192.168.21.130</td><td>255.255.255.192</td><td>192.168.21.129</td><td>192.168.21.242</td></tr>
+<tr><td>PC-M2</td><td>Marketing</td><td>192.168.21.131</td><td>255.255.255.192</td><td>192.168.21.129</td><td>192.168.21.242</td></tr>
+<tr><td>PC-HR1</td><td>HR</td><td>192.168.21.226</td><td>255.255.255.240</td><td>192.168.21.225</td><td>192.168.21.242</td></tr>
+</table><figure><img src='../screenshots_highlighted/p2_dhcp_sales.png' alt='Kiểm chứng ipconfig /all — Sales (PC-S1).'/><figcaption>Kiểm chứng ipconfig /all — Sales (PC-S1).</figcaption></figure><figure><img src='../screenshots_highlighted/p2_dns_sales.png' alt='Kiểm chứng nslookup www.nhom21.lab — Sales (PC-S1).'/><figcaption>Kiểm chứng nslookup www.nhom21.lab — Sales (PC-S1).</figcaption></figure><figure><img src='../screenshots_highlighted/p2_web_sales.png' alt='Kiểm chứng Web Browser — Sales (PC-S1).'/><figcaption>Kiểm chứng Web Browser — Sales (PC-S1).</figcaption></figure><figure><img src='../screenshots_highlighted/p2_dhcp_it.png' alt='Kiểm chứng ipconfig /all — IT (PC-IT1).'/><figcaption>Kiểm chứng ipconfig /all — IT (PC-IT1).</figcaption></figure><figure><img src='../screenshots_highlighted/p2_dns_it.png' alt='Kiểm chứng nslookup www.nhom21.lab — IT (PC-IT1).'/><figcaption>Kiểm chứng nslookup www.nhom21.lab — IT (PC-IT1).</figcaption></figure><figure><img src='../screenshots_highlighted/p2_web_it.png' alt='Kiểm chứng Web Browser — IT (PC-IT1).'/><figcaption>Kiểm chứng Web Browser — IT (PC-IT1).</figcaption></figure><figure><img src='../screenshots_highlighted/p2_dhcp_marketing.png' alt='Kiểm chứng ipconfig /all — Marketing (PC-M1).'/><figcaption>Kiểm chứng ipconfig /all — Marketing (PC-M1).</figcaption></figure><figure><img src='../screenshots_highlighted/p2_dns_marketing.png' alt='Kiểm chứng nslookup www.nhom21.lab — Marketing (PC-M1).'/><figcaption>Kiểm chứng nslookup www.nhom21.lab — Marketing (PC-M1).</figcaption></figure><figure><img src='../screenshots_highlighted/p2_web_marketing.png' alt='Kiểm chứng Web Browser — Marketing (PC-M1).'/><figcaption>Kiểm chứng Web Browser — Marketing (PC-M1).</figcaption></figure><figure><img src='../screenshots_highlighted/p2_dhcp_hr.png' alt='Kiểm chứng ipconfig /all — HR (PC-HR1).'/><figcaption>Kiểm chứng ipconfig /all — HR (PC-HR1).</figcaption></figure><figure><img src='../screenshots_highlighted/p2_dns_hr.png' alt='Kiểm chứng nslookup www.nhom21.lab — HR (PC-HR1).'/><figcaption>Kiểm chứng nslookup www.nhom21.lab — HR (PC-HR1).</figcaption></figure><figure><img src='../screenshots_highlighted/p2_web_hr.png' alt='Kiểm chứng Web Browser — HR (PC-HR1).'/><figcaption>Kiểm chứng Web Browser — HR (PC-HR1).</figcaption></figure><h3>2.5. Trả lời 5 Câu hỏi Part 2 (1.25đ)</h3><p>Câu 1 (0.25đ): Mỗi router kết nối trực tiếp (C) với 3 subnet nên cần đúng 4 static route (S) để hiển thị đủ 7 subnet. Dù link R2-R3 (192.168.21.252/30) không có PC, trên đó vẫn có 2 IP thực tế (.253 và .254). Nếu thiếu route này trên R1, ping từ PC-S1 tới 192.168.21.254 sẽ bị R1 drop và các bản tin ICMP điều khiển/tracert từ R3 không thể định tuyến chuẩn xác.</p><figure><img src='../screenshots_highlighted/p2_q1_ping_fail.png' alt='Bằng chứng Câu 1 (0.25đ)'/><figcaption>Bằng chứng Câu 1 (0.25đ)</figcaption></figure><p>Câu 2 (0.25đ): Mạng vẫn hoạt động đúng. Gói tới Marketing (192.168.21.128/26) và HR (192.168.21.224/28) vẫn đi về R3 (next-hop 192.168.21.254) vì theo quy tắc Longest Prefix Match, router ưu tiên route có prefix dài nhất (/26 &gt; /24 và /28 &gt; /24). Chỉ gói thuộc Sales/IT mới khớp /24 đi về R1.</p><p>Câu 3 (0.25đ): Router từ chối cấu hình và báo lỗi &#x27;% 192.168.21.0 overlaps with FastEthernet0/0&#x27;. Hai cổng cùng một router không thể cùng subnet vì mỗi cổng thuộc một broadcast domain vật lý riêng; nếu trùng subnet sẽ gây mơ hồ bảng định tuyến.</p><figure><img src='../screenshots_highlighted/p2_q3_overlap.png' alt='Bằng chứng Câu 3 (0.25đ)'/><figcaption>Bằng chứng Câu 3 (0.25đ)</figcaption></figure><p>Câu 4 (0.25đ): Trước khi qua R1: Src IP = 0.0.0.0, Dst IP = 255.255.255.255, giaddr = 0.0.0.0. Sau khi qua R1 (nhờ ip helper-address 192.168.21.242): Src IP = 192.168.21.1, Dst IP = 192.168.21.242 (unicast), giaddr = 192.168.21.1. DHCP-DNS đọc giaddr (192.168.21.1) để khớp đúng pool Sales.</p><figure><img src='../screenshots_highlighted/p2_q4_discover_after.png' alt='Bằng chứng Câu 4 (0.25đ)'/><figcaption>Bằng chứng Câu 4 (0.25đ)</figcaption></figure><p>Câu 5 (0.25đ): Trình tự khi mở http://www.nhom21.lab (cache trống): (1) ARP (L2) tìm MAC Gateway; (2) DNS Query/Response (L7, UDP port 53) phân giải www.nhom21.lab -&gt; 192.168.21.243; (3) TCP 3-Way Handshake (L4, TCP port 80); (4) HTTP GET / 200 OK (L7, TCP port 80); (5) TCP Teardown (FIN/ACK).</p><hr class='page-break'/><h2>PHẦN 3: PHÂN TÍCH IP, MAC VÀ TTL QUA TỪNG CHẶNG (2.75đ)</h2><h3>3.1. Chuẩn bị: Bảng địa chỉ MAC thật của Router &amp; PC</h3><table>
+<tr><th>Thiết bị / Cổng</th><th>Địa chỉ IP</th><th>Địa chỉ MAC thật</th></tr>
+<tr><td>R1 Fa0/0</td><td>192.168.21.1</td><td>0001.426A.E101</td></tr>
+<tr><td>R1 Fa1/0</td><td>192.168.21.193</td><td>0006.2A6D.A6E4</td></tr>
+<tr><td>R1 Fa0/1</td><td>192.168.21.249</td><td>0001.426A.E102</td></tr>
+<tr><td>R2 Fa0/0</td><td>192.168.21.250</td><td>0090.2BE0.7C01</td></tr>
+<tr><td>R2 Fa0/1</td><td>192.168.21.253</td><td>0090.2BE0.7C02</td></tr>
+<tr><td>R2 Fa1/0</td><td>192.168.21.241</td><td>0060.4792.1D96</td></tr>
+<tr><td>R3 Fa0/0</td><td>192.168.21.129</td><td>00D0.BC40.BD01</td></tr>
+<tr><td>R3 Fa1/0</td><td>192.168.21.225</td><td>000D.BDA6.6952</td></tr>
+<tr><td>R3 Fa0/1</td><td>192.168.21.254</td><td>00D0.BC40.BD02</td></tr>
+<tr><td>PC-S1</td><td>192.168.21.4</td><td>000D.BD7A.342B</td></tr>
+<tr><td>PC-S2</td><td>192.168.21.3</td><td>0090.0CC6.5E9D</td></tr>
+<tr><td>PC-IT1</td><td>192.168.21.194</td><td>0060.5C75.EC69</td></tr>
+<tr><td>PC-M1</td><td>192.168.21.130</td><td>0002.162D.DEE3</td></tr>
+<tr><td>PC-M2</td><td>192.168.21.131</td><td>0001.4301.2ECC</td></tr>
+<tr><td>PC-HR1</td><td>192.168.21.226</td><td>0050.0FD8.0C74</td></tr>
+</table><h3>3.2. Scenario A: Cùng subnet (PC-S1 ping PC-S2)</h3><p>• IP trong ARP Request: PC-S1 hỏi MAC của 192.168.21.3 (PC-S2, cùng subnet 192.168.21.0/25).<br/>• Destination MAC của khung ICMP: Là MAC của chính PC-S2 (0090.0CC6.5E9D).<br/>• Có qua R1 không?: Không — khung Ethernet đi trực tiếp PC-S1 -&gt; SW1 -&gt; PC-S2 ở tầng L2.</p><figure><img src='../screenshots_highlighted/p3_scenA_arp.png' alt='Hình 3.1a: OSI Model / ARP Request trong Scenario A.'/><figcaption>Hình 3.1a: OSI Model / ARP Request trong Scenario A.</figcaption></figure><figure><img src='../screenshots_highlighted/p3_scenA_icmp.png' alt='Hình 3.1b: PDU Details gói ICMP trong Scenario A.'/><figcaption>Hình 3.1b: PDU Details gói ICMP trong Scenario A.</figcaption></figure><h3>3.3. Scenario B: Qua 1 Router (PC-S1 ping PC-IT1) (0.35đ)</h3><table>
+<tr><th>Segment</th><th>Source MAC</th><th>Destination MAC</th><th>Source IP</th><th>Destination IP</th><th>TTL</th></tr>
+<tr><td>PC-S1 → R1 Fa0/0</td><td>000D.BD7A.342B</td><td>0001.426A.E101</td><td>192.168.21.4</td><td>192.168.21.194</td><td>128</td></tr>
+<tr><td>R1 Fa1/0 → PC-IT1</td><td>0006.2A6D.A6E4</td><td>0060.5C75.EC69</td><td>192.168.21.4</td><td>192.168.21.194</td><td>127</td></tr>
+</table><h3>3.4. Scenario C: Qua 3 Router (PC-S1 ping PC-M1 — First ICMP Echo Request) (0.40đ)</h3><table>
+<tr><th>Hop</th><th>Source MAC</th><th>Destination MAC</th><th>Source IP</th><th>Destination IP</th><th>TTL</th></tr>
+<tr><td>1. PC-S1 → SW1 → R1 Fa0/0</td><td>000D.BD7A.342B</td><td>0001.426A.E101</td><td>192.168.21.4</td><td>192.168.21.130</td><td>128</td></tr>
+<tr><td>2. R1 Fa0/1 → R2 Fa0/0</td><td>0001.426A.E102</td><td>0090.2BE0.7C01</td><td>192.168.21.4</td><td>192.168.21.130</td><td>127</td></tr>
+<tr><td>3. R2 Fa0/1 → R3 Fa0/1</td><td>0090.2BE0.7C02</td><td>00D0.BC40.BD02</td><td>192.168.21.4</td><td>192.168.21.130</td><td>126</td></tr>
+<tr><td>4. R3 Fa0/0 → SW3 → PC-M1</td><td>00D0.BC40.BD01</td><td>0002.162D.DEE3</td><td>192.168.21.4</td><td>192.168.21.130</td><td>125</td></tr>
+</table><figure><img src='../screenshots_highlighted/p3_scenC_hop1.png' alt='Hình 3.2: PDU Details Hop 1 trong Scenario C.'/><figcaption>Hình 3.2: PDU Details Hop 1 trong Scenario C.</figcaption></figure><figure><img src='../screenshots_highlighted/p3_scenC_hop2.png' alt='Hình 3.3: PDU Details Hop 2 trong Scenario C.'/><figcaption>Hình 3.3: PDU Details Hop 2 trong Scenario C.</figcaption></figure><figure><img src='../screenshots_highlighted/p3_scenC_hop3.png' alt='Hình 3.4: PDU Details Hop 3 trong Scenario C.'/><figcaption>Hình 3.4: PDU Details Hop 3 trong Scenario C.</figcaption></figure><figure><img src='../screenshots_highlighted/p3_scenC_hop4.png' alt='Hình 3.5: PDU Details Hop 4 trong Scenario C.'/><figcaption>Hình 3.5: PDU Details Hop 4 trong Scenario C.</figcaption></figure><h3>3.5. Trả lời 7 Câu hỏi Part 3 &amp; Kết luận (2.0đ)</h3><p>Câu 1 (0.25đ): PC-S1 gửi ARP request cho Default Gateway (192.168.21.1) vì khi AND IP của PC-S1 và PC-M1 với Subnet Mask 255.255.255.128 (/25), kết quả mạng khác nhau (192.168.21.0 != 192.168.21.128).</p><p>Câu 2 (0.25đ): Trong lần ping đầu tiên (ARP cache trống), xảy ra 4 cặp ARP Request/Reply trên 4 subnet: Sales, Link R1-R2, Link R2-R3, Marketing. Gói đầu tiên thường báo Request timed out do thời gian chờ phân giải ARP qua 4 chặng; từ lần 2 trở đi thành công ngay.</p><p>Câu 3 (0.25đ): Giá trị TTL ghi nhận trong Reply (Realtime mode): 125. Vì PC-M1 khởi tạo Reply với TTL = 128 và qua 3 router (R3, R2, R1), mỗi router giảm 1 nên còn 125.</p><figure><img src='../screenshots_highlighted/p3_q3_ping_ttl.png' alt='Bằng chứng Câu 3 (0.25đ)'/><figcaption>Bằng chứng Câu 3 (0.25đ)</figcaption></figure><p>Câu 4 (0.25đ): Lệnh tracert gửi gói thăm dò với TTL tăng dần (1, 2, 3, 4...). Mỗi router giảm TTL đi 1; khi TTL = 0, router hủy gói và trả về ICMP Time Exceeded kèm IP cổng vào, giúp khám phá từng hop.</p><figure><img src='../screenshots_highlighted/p3_q4_tracert.png' alt='Bằng chứng Câu 4 (0.25đ)'/><figcaption>Bằng chứng Câu 4 (0.25đ)</figcaption></figure><p>Câu 5 (0.25đ): Bảng MAC trên SW1 lưu ánh xạ (MAC &lt;-&gt; Port) của R1 Fa0/0 (Fa0/24), PC-S1 (Fa0/1), PC-S2 (Fa0/2). Bảng ARP trên R2 gồm 7 entry thuộc các subnet nối trực tiếp với R2 (3 cổng R2, DHCP-DNS .242, WEB .243, R1 Fa0/1 .249, R3 Fa0/1 .254), không chứa MAC của PC-S1 vì ARP không đi qua router.</p><figure><img src='../screenshots_highlighted/p3_q5_r2_arp.png' alt='Bằng chứng Câu 5 (0.25đ)'/><figcaption>Bằng chứng Câu 5 (0.25đ)</figcaption></figure><p>Câu 6 (0.25đ): Trong Bảng 3.3, Destination MAC chặng 1 (R1 Fa0/0) khác Source MAC chặng 2 (R1 Fa1/0). Chứng tỏ mỗi interface router sở hữu một địa chỉ MAC độc lập riêng biệt.</p><p>Câu 7 — Kết luận tổng hợp (0.5đ):</p><table>
+<tr><th>Trường</th><th>Qua Switch (L2)</th><th>Qua Router (L3)</th><th>Giải thích &amp; Bằng chứng (Bảng 3.3 &amp; 3.4)</th></tr>
+<tr><td>Source IP</td><td>Giữ nguyên</td><td>Giữ nguyên</td><td>Định danh end-to-end (không NAT). Bảng 3.3 &amp; 3.4: giữ nguyên 192.168.21.4 qua mọi chặng.</td></tr>
+<tr><td>Destination IP</td><td>Giữ nguyên</td><td>Giữ nguyên</td><td>Router dùng để tra bảng định tuyến. Bảng 3.3: 192.168.21.194; Bảng 3.4: 192.168.21.130 qua 4 hop.</td></tr>
+<tr><td>Source MAC</td><td>Giữ nguyên</td><td>THAY ĐỔI</td><td>Router đóng khung mới với Src MAC là MAC cổng ra. Bảng 3.3: 000D.BD7A.342B -&gt; 0006.2A6D.A6E4; Bảng 3.4: đổi qua 4 hop.</td></tr>
+<tr><td>Destination MAC</td><td>Giữ nguyên</td><td>THAY ĐỔI</td><td>Router đặt Dst MAC là MAC hop kế tiếp. Bảng 3.3: 0001.426A.E101 -&gt; 0060.5C75.EC69; Bảng 3.4: đổi qua 4 hop.</td></tr>
+<tr><td>TTL</td><td>Giữ nguyên</td><td>GIẢM ĐI 1</td><td>Chống routing loop. Bảng 3.3: 128 -&gt; 127; Bảng 3.4: 128 -&gt; 127 -&gt; 126 -&gt; 125.</td></tr>
+</table>
+</body>
+</html>
